@@ -1,0 +1,10 @@
+interface:
+  display_name: "Fusion 2 Unity"
+  short_description: "Write, review and debug Photon Fusion 2 code in Unity"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#39A6E6"
+  default_prompt: "Help me spawn a player object in my Fusion 2 Unity game."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,10 @@
+interface:
+  display_name: "Quantum Unity"
+  short_description: "Write, review and debug Photon Quantum 3 code"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#52CC8F"
+  default_prompt: "Help me add a new system to my Photon Quantum game."
+
+policy:
+  allow_implicit_invocation: true

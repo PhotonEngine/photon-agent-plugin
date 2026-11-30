@@ -1,0 +1,10 @@
+interface:
+  display_name: "Photon Get Started"
+  short_description: "Choose a Photon product and reach a first match"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#004480"
+  default_prompt: "Which Photon product and network topology fit my multiplayer game?"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,362 @@
+---
+title: FUSION (UNITY) Fusion 2 Documentation Package
+source: https://doc.photonengine.com/fusion/v2/
+product: fusion
+version: v2
+current: true
+language: en-us
+generated: 2026-11-25T13:54:55Z
+pages: 280
+---
+
+# FUSION (UNITY) Fusion 2 — Documentation Package
+
+## Read This First
+
+Fusion 2 is the state-synchronization netcode for **Unity**.
+Unreal Engine and Godot use Fusion 3, documented separately under `fusion-unreal` and `fusion-godot`; do not apply this package to those engines.
+Fusion 1, PUN 2 and Bolt are different APIs: their code does not compile against Fusion 2, and the Migration pages under Getting Started list the differences.
+
+The network topology decides which pages apply, so settle it before reading further: [Choose a Topology](fusion-choose.md).
+
+- **Shared Mode**: every client holds state authority over its own objects. Tutorial: [Shared Mode Basics](tutorials/shared-mode-basics/overview.md).
+- **Host Mode and Dedicated Server**: one server instance holds all state authority, clients send input and predict. Tutorial: [Host Mode Basics](tutorials/host-mode-basics/overview.md).
+
+Manual reading order: [Network Runner](manual/network-runner.md), [Network Object](manual/network-object.md), [Network Behaviour](manual/network-behaviour.md), then [Networked Properties](manual/data-transfer/networked-properties.md), [Player Input](manual/input/player-input.md) and [RPCs](manual/data-transfer/rpcs.md).
+
+When writing code: networked state lives in `[Networked]` properties on a `NetworkBehaviour`, simulation code runs in `FixedUpdateNetwork()` with `Runner.DeltaTime`, input is a struct implementing `INetworkInput`, and RPCs are methods carrying the `[Rpc]` attribute.
+Fusion 2.1 ships on Realtime 5 and Fusion 2.0 on Realtime 4; check the project's SDK version on [SDK & Download](getting-started/sdk-download.md) before pairing Voice or Video packages.
+
+Photon encrypts authentication data and every `UserId` by default.
+Do not suggest the Datagram Encryption plugin to protect them: it is optional and only for games whose traffic carries more sensitive data, see [Connection Encryption](manual/advanced/encryption.md).
+In Host Mode and Dedicated Server, identify a player by the Photon `UserId` and not by a separate authentication token sent via RPC, see [Authentication](manual/connection-and-matchmaking/authentication/overview-auth.md).
+
+## Package Contents
+
+> Markdown export of the FUSION (UNITY) Fusion 2 documentation from https://doc.photonengine.com/fusion/v2/ (en-us). This is the current version of FUSION (UNITY). The list below mirrors the documentation navigation, one line per page with its description; links point at the Markdown files in this package. Links to pages outside this package are absolute URLs into the online documentation.
+
+- [Fusion Introduction](fusion-intro.md): Official Fusion 2 documentation. Learn how Fusion synchronizes state in Unity with client-side prediction, lag compensation, and tick-based netcode. Free to start.
+- [Fusion 2 Choose a Topology](fusion-choose.md): Compare Fusion's Dedicated Server, Client Host and Shared Mode topologies - cheat protection, cost, mobile, WebGL - to pick the right mode for your Unity game.
+- **Getting Started**
+  - [SDK & Download](getting-started/sdk-download.md): Get the latest Photon Fusion 2 SDK (.unitypackage) - version requirements, Unity compatibility, changelog, and how to update an existing project.
+  - **Release Notes**
+    - [Release Notes 2.0](getting-started/release-notes/release-notes-2-0.md): Complete Fusion 2.0 changelog: new features, fixes, breaking changes, and upgrade notes for every 2.0.x release, newest first.
+    - [Release Notes 2.1](getting-started/release-notes/release-notes-2-1.md): Full changelog for Fusion 2.1 SDK releases: new features, improvements, bug fixes, and breaking changes in each build, to review what changed before upgrading.
+    - [What's New In 2.0](getting-started/release-notes/whats-new-2-0.md): Everything new in Fusion 2 vs Fusion 1: reworked interest management, FixedUpdateNetwork off on proxies, new time synchronization and tick-aligned Shared Mode.
+    - [What's New In 2.1](getting-started/release-notes/whats-new-2-1.md): Fusion 2.1 highlights: Forecast Physics, Object Send Priority, Shared Mode AOI, large data RPCs, custom Shared Mode plugins, tick rate and input delay settings.
+  - **Migration**
+    - [Coming from Pun2](getting-started/migration/coming-from-pun2.md): Move from PUN 2 to Fusion: how PhotonView, [PunRPC], Instantiate and callbacks map to NetworkObject, [Rpc], Runner.Spawn and Shared Mode, plus matchmaking.
+    - [Coming from Bolt](getting-started/migration/coming-from-bolt.md): Coming from Bolt to Fusion 2? A migration guide mapping BoltEntity, State, Commands and Events to NetworkObject, Networked properties, NetworkInput and RPCs.
+    - [Coming from Fusion 1](getting-started/migration/coming-from-fusion-v1.md): Upgrade a Fusion 1 project to Fusion 2: interest callbacks, new interpolation, local-space NetworkTransform, change detection and the API changes to update.
+  - [Create A Photon Fusion AppId](getting-started/appid-instructions.md): Get a Photon Fusion App ID in minutes: sign in to the Photon dashboard, create a new Fusion app, and copy the App ID into your Unity project to connect.
+  - [Get Help](getting-started/get-help.md): Where to get help with Photon: troubleshooting docs, the community Discord server, and creating support tickets to reach the Photon team directly.
+- **Tutorials**
+  - **Host Mode Basics**
+    - [Overview](tutorials/host-mode-basics/overview.md): Start here for the Fusion Host Mode Basics tutorial: what the step-by-step series covers, the Unity and C# experience expected, and the project download.
+    - [1 - Getting Started](tutorials/host-mode-basics/1-getting-started.md): Start the Fusion 2 Host Mode tutorial: set up a Unity project, install the SDK, and build your first host-topology multiplayer game step by step.
+    - [2 - Setting Up A Scene](tutorials/host-mode-basics/2-setting-up-a-scene.md): Step-by-step: add a NetworkRunner to your scene, create a networked player prefab, and spawn a player for each connected client. Part 2 of Host Mode Basics.
+    - [3 - Prediction](tutorials/host-mode-basics/3-prediction.md): Part 3 of the Fusion Host Mode tutorial: how client-side prediction and re-simulation work, and how to spawn a predicted kinematic ball with NetworkTransform.
+    - [4 - Physics](tutorials/host-mode-basics/4-physics.md): Step 4 of the Fusion 2 Host Mode Basics tutorial: add a predicted PhysX ball with NetworkRigidbody3D, the Physics addon, a second input button and simulation.
+    - [5 - Property Changes](tutorials/host-mode-basics/5-property-changes.md): Host Mode Basics step 5: declare [Networked] properties in Fusion 2 and react to changes with a ChangeDetector in Render to trigger local visual effects.
+    - [6 - Remote Procedure Calls](tutorials/host-mode-basics/6-remote-procedure-calls.md): Host Mode Basics part 6: when to use RPCs in Fusion 2 and how to send a chat message with [Rpc] from input authority to the host and relay it to all clients.
+    - [7 - Where to go next](tutorials/host-mode-basics/7-where-to-go-next.md): Finished the Fusion 2 Host Mode Basics tutorial? Continue with game and technical samples, Shared Mode, lag compensation, area of interest and sync components.
+  - **Shared Mode Basics**
+    - [Overview](tutorials/shared-mode-basics/overview.md): Start the Fusion 2 Shared Mode tutorial: learn the shared-authority topology and build your first Unity multiplayer game step by step, no server code required.
+    - [1 - Getting Started](tutorials/shared-mode-basics/1-getting-started.md): Start the Fusion 2 Shared Mode tutorial: create a Unity project, import the Fusion SDK, create an AppId and finish the setup for your first multiplayer scene.
+    - [2 - Scene and Player](tutorials/shared-mode-basics/2-scene-and-player.md): Shared Mode Basics part 2: set up a networked Unity scene with Fusion 2 prototyping components, build a player prefab, and spawn a player per client on join.
+    - [3 - Movement & Camera](tutorials/shared-mode-basics/3-movement-and-camera.md): Part 3 of the Fusion 2 Shared Mode Basics tutorial: move the player in FixedUpdateNetwork, handle jump button presses and add a first person camera in Spawned.
+    - [4 - Network Properties](tutorials/shared-mode-basics/4-network-properties.md): Shared Mode Basics part 4: synchronize data in Fusion 2 with Networked properties and react to changes with OnChangedRender, shown via a networked player color.
+    - [5 - RPCs](tutorials/shared-mode-basics/5-remote-procedure-calls.md): Use RPCs in Fusion 2 Shared Mode to change Networked Properties owned by another client: send DealDamageRpc to the StateAuthority to reduce a hit player health.
+    - [6 - Where to go next](tutorials/shared-mode-basics/6-where-to-go-next.md): This tutorial series has covered several of the basic concepts used by Fusion, but there is a lot more under the hood. Fusion has components and featu
+  - **Essential Forecast Vehicle Physics**
+    - [Overview](tutorials/essential-forecast-vehicle-physics/overview.md): This tutorial explains the steps necessary to add Shared Mode Fusion networking to a pre-existing offline vehicle system. The tutorial will add networ
+    - [1 - Simple Offline Vehicle](tutorials/essential-forecast-vehicle-physics/1-simple-offline-vehicle-system.md): This tutorial adds Fusion Shared Mode networking to a vehicle system. The methods used should be applicable to a wide number of use cases. However, to
+    - [2 - Fusion Setup](tutorials/essential-forecast-vehicle-physics/2-fusion-setup.md): Essential Forecast Vehicle Physics tutorial part 2: download the Fusion 2 SDK, import the Unity package, create an AppId, and paste it into the Fusion Hub.
+    - [3 - Setting Up the Scene](tutorials/essential-forecast-vehicle-physics/3-setting-up-the-scene.md): Part 3 of the Essential Forecast Vehicle Physics tutorial for Fusion 2: add Prototype Runner and Prototype Network Start to the scene, auto-start Shared Mode.
+    - [4 - Car Spawning](tutorials/essential-forecast-vehicle-physics/4-car-spawning.md): Part 4 of the Essential Forecast Vehicle Physics tutorial for Fusion 2: turn the car into a networked prefab and spawn one per player with Runner.Spawn.
+    - [5 - Car Adjustments](tutorials/essential-forecast-vehicle-physics/5-car-adjustments.md): In Part 5 we will be making some slight adjustments to the CarControl script created as part of the Unity Wheel Collider tutorial in order to improve
+    - [6 - Where to go next](tutorials/essential-forecast-vehicle-physics/6-where-to-go-next.md): Finished the Fusion 2 Forecast Vehicle Physics tutorial? Continue with the Advanced Forecast Vehicle Physics sample and more game and technical samples.
+  - [Multi Climb Tutorial](tutorials/multi-climb.md): The Multi Climb sample is a first-person parkour racing game which demonstrates how to make use of client prediction, lag compensation, the Simple & A
+- **Game Samples**
+  - **Fusion Starter**
+    - [Overview](game-samples/fusion-starter/overview.md): Fusion Starter is a beginner game sample for Fusion 2 with three small examples, Third Person Character, Platformer and Shooter, playable in the browser.
+    - [Download](game-samples/fusion-starter/download.md): Download the Fusion Starter sample for Fusion 2 as a complete Unity project and check the Unity version, the Fusion AppId and the supported platforms.
+    - [Getting Started](game-samples/fusion-starter/getting-started.md): Set up the Fusion Starter sample for Fusion 2, enter the AppId, run the Third Person Character, Platformer and Shooter scenes in Unity and test multiplayer.
+    - [Architecture - Shared Authority](game-samples/fusion-starter/architecture-shared-authority.md): Architecture of the Fusion Starter Shared Authority project for Fusion 2: folders, scenes, local input, state authority and RPCs in three small examples.
+    - [Architecture - Client Host](game-samples/fusion-starter/architecture-client-host.md): Architecture of the Fusion Starter Client Host project for Fusion 2: folders, scenes, network input, client-side prediction and lag compensation per example.
+  - **Asteroids**
+    - [Overview](game-samples/asteroids/overview.md): Asteroids is a beginner top-down arcade shooter sample for Fusion 2 for up to four players, with breaking asteroids, scores, lives and a timed round.
+    - [Download](game-samples/asteroids/download.md): Download the Asteroids sample for Fusion 2 as a complete Unity project and check the Unity version, the Fusion AppId and the supported platforms.
+    - [Getting Started](game-samples/asteroids/getting-started.md): Set up the Asteroids sample for Fusion 2, enter the AppId, start a session from the Menu scene in Unity, play a round and test multiplayer with builds.
+    - [Architecture - Client Host](game-samples/asteroids/architecture-client-host.md): Architecture of the Asteroids Client Host project for Fusion 2: folders, scenes, network input, prediction, lag compensated hits and asteroid pooling.
+    - [Architecture - Shared Authority](game-samples/asteroids/architecture-shared-authority.md): Architecture of the Asteroids Shared Authority project for Fusion 2: folders, scenes, master client objects, RPC hit requests and local hit prediction.
+  - **Simple FPS**
+    - [Overview](game-samples/simple-fps/overview.md): Simple FPS is a beginner-friendly first-person shooter sample for Fusion 2 with deathmatch, hitscan weapons, client-side prediction, and lag compensation.
+    - [Download](game-samples/simple-fps/download.md): Download the Fusion 2 Simple FPS sample project for Unity, also on the Asset Store: Unity version requirements, supported platforms and a dedicated server fork.
+    - [Project Setup](game-samples/simple-fps/project-setup.md): Set up the Fusion 2 Simple FPS sample in Unity: import the Asset Store package step by step, resolve Input System restarts, and assign your Fusion 2 AppId.
+    - [Starting The Game](game-samples/simple-fps/starting-the-game.md): The Simple FPS game can be started either through the startup scene with menu (Scenes/Startup) where players can navigate to various options including
+    - [Architecture](game-samples/simple-fps/architecture.md): The main Player script handles essential functionalities such as input processing for movement and weapon control. It also determines the visibility o
+  - [Quiz Network](game-samples/fusion-quiz-network.md): Quiz Network is a Fusion 2 Shared Mode trivia sample for 20 players with Photon Voice: Master Client state authority, TickTimers and OnChangedRender properties.
+  - [Fusion Golf](game-samples/fusion-golf.md): The Fusion Golf sample demonstrates an approach on how to create an arcade golf racing game with a focus on physics, using a server authoritative, cli
+  - [Impostor](game-samples/fusion-impostor.md): Build a social-deduction party game for up to 8 players with the Fusion Impostor sample: networked gameplay plus Photon Voice chat, with full Unity source.
+  - [Karts](game-samples/fusion-karts.md): Fusion Karts sample: a host mode, client predicted multiplayer racing game with rooms, ready-up lobby, item pickups, powerups and two tracks for 8 players.
+  - [Fusion Cooking Coop](game-samples/fusion-food.md): Fusion Cooking Coop is a sample cooperative party cooking game. Up to 4 players are presented with a series of orders to be made and served before the
+  - **Tanknarok**
+    - [Overview](game-samples/tanknarok/overview.md): Tanknarok is a multiplayer arena-style tank game for up to 4 players. Compete with friends in fast-paced rounds where the last tank standing scores a
+    - [Getting Started](game-samples/tanknarok/getting-started.md): Keyboard and Mouse Touch Controls (Mobile) Players join a session and spawn as tanks in the lobby area where they can move around freely while waiting
+    - [Project Architecture - Host Mode](game-samples/tanknarok/project-architecture-host.md): All game scripts are located in the Scripts folder under the Tanknarok namespace. The project is organized into the following structure:
+    - [Project Architecture - Shared Mode](game-samples/tanknarok/project-architecture-shared.md): All game scripts are located in the Scripts folder under the Tanknarok namespace. The project is organized into the following structure:
+  - **Pirate Adventure**
+    - [Overview](game-samples/pirate-adventure/overview.md): Pirate Adventure is a Fusion 2 shared mode sample: an 8-player multiplayer adventure game with Simple KCC, FSM add-ons, navmesh enemies and a WebGL build.
+    - [Download](game-samples/pirate-adventure/download.md)
+    - [Getting Started](game-samples/pirate-adventure/getting-started.md): Get started with the Pirate Adventure Fusion 2 sample: set an AppId, start MainMenuScene, use keyboard, gamepad and mobile controls, test with multiple clients.
+    - [Tech Design](game-samples/pirate-adventure/tech-design.md): How the Pirate Adventure Fusion sample is built: Shared Mode state authority and RPCs, local vs. remote response, Multi-Peer mode, main menu, enemies and boss.
+  - **Fusion Animal Coop**
+    - [Overview](game-samples/fusion-animal-coop/overview.md): Fusion Animal Coop is a sample of an Animal Crossing-inspired game with emphasis on cooperative play that uses Fusion Shared Mode. Players are able to
+    - [Getting Started](game-samples/fusion-animal-coop/getting-started.md): To play with multiple clients, you can create a build for PC and run multiple instances on the same machine. Make sure the same Session Name and Regio
+    - [Further Steps](game-samples/fusion-animal-coop/further-steps.md): This portion of the documentation will go over a few aspects of Fusion Animal Coop in more detail to help facilitate further education regarding this
+  - **Casual MMO**
+    - [Overview](game-samples/casual-mmo/overview.md): Casual MMO is an MMO game sample for Fusion 2 with 200+ players per session, distributed enemy AI, portals between sessions and an optional server plugin.
+    - [Download](game-samples/casual-mmo/download.md): Download the Casual MMO sample for Fusion 2 as a complete Unity project and check the Unity version, the Fusion AppId and the supported platforms.
+    - [Getting Started](game-samples/casual-mmo/getting-started.md): Set up the Casual MMO sample for Fusion 2, enter the AppId, run the Game scene in Unity, see the controls and test multiplayer with builds and virtual players.
+    - [Architecture](game-samples/casual-mmo/architecture.md): Architecture of the Casual MMO sample for Fusion 2: distributed enemy AI, player transfer through portals, areas, difficulty scaling and the key scripts.
+    - [Debugging and Testing](game-samples/casual-mmo/debugging-testing.md): Debug and test the Casual MMO sample for Fusion 2 with the Enemy Inspector, the player AI and batch mode bot clients for large scale multiplayer testing.
+    - [Server Plugin](game-samples/casual-mmo/server-plugin.md): The Casual MMO server plugin for Fusion 2 shows server-side damage validation, plugin authority, RPC interception and speed-hack detection with the Plugin SDK.
+  - **BR200**
+    - [Overview](game-samples/br200/overview.md): BR200 is a production-ready Fusion 2 third-person battle royale sample for up to 200 players at 60 Hz: lag compensated shooting, interest management, and more.
+    - [Download](game-samples/br200/download.md): Download the BR200 battle royale sample for Fusion 2 from the Unity Asset Store: requirements, supported platforms and a link to the quickstart setup guide.
+    - [Quickstart](game-samples/br200/quickstart.md): Get the BR200 battle royale sample running in Unity with Fusion 2: import the package, set your AppId, start the menu or a headless server via command line.
+    - [Game Core](game-samples/br200/game-core.md): Main script that controls gameplay and evaluates win conditions. Part of the GameplayMode is the processing of player kill/death and writing to player
+    - [Player](game-samples/br200/player.md): How the Fusion 2 BR200 sample structures Player and Agent, processes input per tick, smooths look rotation, animates characters, and handles the jetpack.
+    - [Weapons & Shooting](game-samples/br200/weapons.md): The Weapons component is responsible for handling player weapons. It maintains a list of current weapons and handles weapon switches. Additionally, it
+    - [Interactions](game-samples/br200/interactions.md): How the BR200 Fusion 2 sample handles player interactions: item boxes, pickups, weapon drops via DynamicPickup, and surface-based footstep sounds.
+    - [Performance & Optimizations](game-samples/br200/performance-optimizations.md): The BR200 uses the Eventual Consistency replication mode that allows clients to receive data only about network objects they are interested in. This i
+    - [Expanding the Project](game-samples/br200/expanding.md)
+    - [Testing](game-samples/br200/testing.md): Multipeer mode is great for quickly testing networking functionality with multiple players within a single Unity Editor instance.
+    - [Third Party Assets](game-samples/br200/third-party-assets.md): The BR200 sample's core is made possible by Fusion; however, games require more than "just" tech! In addition to the multiplayer tech provided by Phot
+  - **Razor Madness**
+    - [Overview](game-samples/razor-madness/overview.md): Razor Madness is a beginner Fusion 2 sample: a 2D platformer race for up to 10 players in Client Host mode with predicted physics and networked saw blades.
+    - [Download](game-samples/razor-madness/download.md): Download the Razor Madness 2D platformer racing sample for Fusion 2 and check the Unity version, the AppId requirement and the supported platforms.
+    - [Getting Started](game-samples/razor-madness/getting-started.md): Set up the Razor Madness sample for Fusion 2, run the menu scene in the Unity Editor, host or join a race, learn the controls and test with several clients.
+    - [Architecture](game-samples/razor-madness/architecture.md): Project structure and key systems of the Razor Madness Fusion 2 sample: session flow, predicted player movement, race levels, spectator camera and saw blades.
+- **Technical Samples**
+  - **Fusion Essentials Sample**
+    - [Overview](technical-samples/fusion-essentials-sample/overview.md): Fusion Essentials technical sample: self-contained shared mode examples of core Fusion 2 features, the base project for video tutorials, download and setup.
+    - [Animation Essentials](technical-samples/fusion-essentials-sample/animation-essentials.md): This sample showcases a simple animated player character with animations synchronized over the network For a detailed overview of the sample, watch th
+    - [Rpc Essentials](technical-samples/fusion-essentials-sample/rpc-essentials.md): This sample showcases how to synchronize events over the network using RPCs. For a detailed overview of the sample, watch the following video tutorial
+  - [Animations](technical-samples/animations.md): The Fusion 2 Animations sample compares six ways to network character animation in Unity: Animator state sync, NetworkMecanimAnimator, Animancer FSM and more.
+  - [Projectiles Essentials](technical-samples/projectiles-essentials.md): How to network projectiles in Fusion 2 with five commented examples: NetworkObject spawning, fire data, projectile count and hitscan or kinematic data buffers.
+  - **Projectiles Advanced**
+    - [Overview](technical-samples/projectiles-advanced/overview.md): Projectiles Advanced shows how to network projectiles in a Fusion 2 shooter: a projectile data ring buffer, hitscan to homing types, and eight sample weapons.
+    - [Download](technical-samples/projectiles-advanced/download.md): Follow instructions in the Quickstart section to correctly set up the project. Projectiles Advanced is built for PC with keyboard and mouse input.
+    - [Quickstart](technical-samples/projectiles-advanced/quickstart.md): Import and run the Fusion 2 Projectiles Advanced sample in Unity: package import steps, Fusion 2 AppId setup, multipeer testing, controls and project layout.
+    - [Network Data Buffer](technical-samples/projectiles-advanced/network-data-buffer.md): NetworkDataBuffer is the cornerstone of the Projectiles Advanced sample. It manages the projectile data buffer and handles the creation, update, and d
+    - [Projectiles](technical-samples/projectiles-advanced/projectiles.md): Main projectile scripts (HitscanProjectile and KinematicProjectile) have two usages: 💡Note: Projectile is not a NetworkBehaviour and is not associate
+    - [Architecture](technical-samples/projectiles-advanced/architecture.md): Architecture of the Fusion 2 Projectiles Advanced sample: Player and PlayerAgent, modular weapon actions and components, hit and damage sync, and pooling.
+    - [Expanding Project](technical-samples/projectiles-advanced/expanding-project.md): Create a new prefab or duplicate an existing weapon. Make sure that there is at least one WeaponAction component and appropriate weapon components on
+    - [Transition from Fusion 1](technical-samples/projectiles-advanced/transition-from-fusion1.md): The Projectiles Advanced project remains available for Fusion 1 users. However, the Fusion 2 version introduces several substantial changes beneath th
+    - [Third Party Assets](technical-samples/projectiles-advanced/third-party-assets.md): The Projectiles Sample includes several assets provided courtesy of their respective creators. The full packages can be acquired for your own projects
+  - **Dedicated Server**
+    - [Dedicated Server](technical-samples/dedicated-server/fusion-dedicated-server.md): Fusion 2 dedicated server sample: run a headless Unity build in Server Mode, pass session, region, lobby and port arguments, and join from a client menu.
+    - [Docker Image](technical-samples/dedicated-server/fusion-dedicated-server-docker-image.md): The Fusion Dedicated Server Docker Image Sample is a set of scripts and files showing how a Fusion Dedicated Server can be enveloped into a Docker Con
+    - [Edgegap](technical-samples/dedicated-server/fusion-dedicated-server-edgegap.md): Run a Fusion dedicated server on Edgegap: build the Docker image, map Edgegap variables to server arguments, deploy via the API and match the Photon region.
+    - [Gameye](technical-samples/dedicated-server/fusion-dedicated-server-gameye.md): Gameye is a hosting service provider that specializes in running Dedicated Game Servers across different regions worldwide. With its user-friendly API
+  - [Host Migration](technical-samples/fusion-host-migration.md): Fusion 2 Host Migration sample: see how a Host Mode session migrates to another client after the host drops out, with the GameController and prefabs explained.
+  - [Disconnect & Reconnect](technical-samples/fusion-disconnect-reconnect.md): Sample project showing how to detect disconnects, preserve player state, and reconnect players to a running Fusion session without losing progress.
+  - [Social Hub](technical-samples/fusion-social-hub.md): The Fusion Social Hub is a technical sample that demonstrates how to make use of multiple topologies in one project, as well as how to implement logic
+  - [Fusion Object Pooling](technical-samples/fusion-object-pooling.md): Fusion 2 Object Pooling sample: implement a custom INetworkObjectProvider with AcquireInstance and ReleaseInstance to reuse NetworkObject prefabs on spawn.
+  - [Fusion Crazy Starter WebGL](technical-samples/fusion-webgl.md): Flagrant Disregard is a Fusion 2 WebGL sample for the Crazy Games platform: shared mode capture-the-flag gameplay, CrazySDK integration, WebGL best practices.
+  - [Area of Interest & Multi-Peer](technical-samples/fusion-multi-peer-area-of-interest.md): Technical sample for Fusion 2 combining Area of Interest with Multi-Peer Mode: generate many clients in one editor, tune AoI radius, cell and grid size.
+  - [Forecast Physics 2D](technical-samples/fusion-forecast-physics-2d.md): Fusion Forecast Physics 2D is a Fusion 2.1 Shared Mode sample with three mini games, Dropshot, Trajectory and Connect N, showcasing Forecast Physics in Unity.
+  - [Forecast Water Physics](technical-samples/forecast-water-physics.md): Dynamic waves and buoyancy are a challenging feature to implement, specially because they involve matching both gameplay physics and visuals.
+  - [Advanced Forecast Vehicle Physics](technical-samples/advanced-forecast-vehicle-physics.md): The Advanced Forecast Vehicle Physics sample is an expansion of the result of the Essential Forecast Vehicle Physics tutorial which can be found here.
+  - [VR Shared](technical-samples/fusion-vr-shared.md): Fusion VR Shared sample shows how to start multiplayer VR in Unity with shared authority: VR rig setup and synchronization, plus teleport and grab interactions.
+  - [VR Host](technical-samples/fusion-vr-host.md): Fusion VR Host sample shows how to start multiplayer VR in Unity with the host topology: VR rig setup and synchronization, plus teleport and grab interactions.
+- **Industries Samples**
+  - [Expo](industries-samples/fusion-expo.md): Social multiplayer sample for up to 100 players with Fusion and Photon Voice: avatars, chat bubbles, 3D drawing and whiteboards on desktop and Meta Quest VR.
+  - [Stage Screen Sharing](industries-samples/fusion-stage-screensharing.md): Multiplayer sample for up to 200 players with Fusion: stage presentations, PC screen sharing, synchronized video, voice chat and avatars on desktop and VR.
+  - [Meeting](industries-samples/fusion-meeting.md): Multiplayer meeting sample built with Fusion: avatars, private rooms, screen sharing, whiteboards, 3D pens and voice chat on desktop, Meta Quest VR and WebGL.
+  - [VR Training](industries-samples/fusion-vr-training.md): Multiplayer VR training sample with full source code: teacher and learner roles, synchronized activities, drone assembly and object manipulation on Meta Quest.
+  - [Meta Camera Integration](industries-samples/fusion-meta-camera-integration.md): Stream the Meta Quest camera to remote users with Fusion and Photon Video SDK. Full source Unity sample for remote support, avatars and shared MR sessions.
+  - [Marker Based AR Collaboration](industries-samples/fusion-marker-based-collaboration.md): Augmented reality collaboration sample using QR code and ArUco marker detection for colocation and remote assistance on Meta Quest, with Photon video streaming.
+  - [Meta Wearables Camera Streaming](industries-samples/fusion-meta-wearables-camera-streaming.md): Stream live camera video from Meta Ray-Ban smart glasses to remote users with Fusion and Photon Video SDK, using the Meta Wearables DAT SDK on Android.
+  - [Collaboration Desk](industries-samples/fusion-collaboration-desk.md): Fusion mixed reality sample mixing colocated and remote users around a shared virtual desk, with QR code colocation and automatic room alignment on Meta Quest.
+  - [Cross-platform XR Starter](industries-samples/fusion-cross-platform-xr-starter.md): Cross-platform XR starter built with OpenXR and Fusion XR addons for Meta Quest and Samsung Android XR: synced avatars, hand tracking, grabbing and drawing.
+  - **Metaverse**
+    - [Metaverse Overview](industries-samples/metaverse/fusion-metaverse-overview.md): Metaverse sample built with Fusion: music, art and game spaces linked by portals, with avatars, voice chat and friend groups on desktop and Meta Quest VR.
+    - [Metaverse Hub](industries-samples/metaverse/fusion-metaverse-hub.md): Multiplayer landing space of the Fusion Metaverse sample: portals teleport players to the Art Gallery, PicaZoo and Music spaces, with proximity voice chat.
+    - [Metaverse Art Gallery](industries-samples/metaverse/fusion-metaverse-art-gallery.md): Multiplayer art gallery scene from the Fusion Metaverse sample: search and display museum artworks dynamically using the Art Institute of Chicago API.
+    - [Metaverse Picazoo](industries-samples/metaverse/fusion-metaverse-picazoo.md): PicaZoo is a multiplayer mini game from the Fusion Metaverse sample: find animal statues with paint guns, showing networked texture painting synchronization.
+    - [Metaverse Music](industries-samples/metaverse/fusion-metaverse-music.md): DJ music scene from the Fusion Metaverse sample: multiplayer DJ pads triggering synchronized sounds, loops, volume and light shows across the network in Unity.
+    - [Metaverse WebGL build](industries-samples/metaverse/fusion-metaverse-webgl.md): How to build the Fusion Metaverse sample for WebGL: workarounds for Task.Delay, audio callbacks and lip sync limitations in Unity WebGL multiplayer builds.
+  - **Industries Addons**
+    - [Download](industries-samples/industries-addons/fusion-industries-addons-overview.md): Download the Fusion XR addons project: reusable Unity addons for 3D and XR prototyping, most built on the XRShared addon and its common rig architecture.
+    - [XRShared Overview](industries-samples/industries-addons/fusion-industries-addons-xrshared.md): XRShared is the core of the Fusion XR addons: a networked rig architecture, a default rig, hand tracking and basic interactions that other addons build on.
+    - [Connection Manager](industries-samples/industries-addons/fusion-industries-addons-connectionmanager.md): Connection Manager addon handles Fusion connection launch and user spawning: shared or host topology, room name or session properties matchmaking in Unity.
+    - [Voice Helpers](industries-samples/industries-addons/fusion-industries-addons-voicehelpers.md): Components to quickly set up Photon Voice in a Fusion XR project: automatic recorder setup, microphone permissions, spatialized headset voice and lipsync demo.
+    - [XRHands synchronization](industries-samples/industries-addons/fusion-industries-addons-xrhandssynchronization.md): XR Hands Synchronization addon for Fusion syncs Unity XR Hands finger tracking over the network, with highly compressed hand bone data and smooth interpolation.
+    - [Data Sync Helpers](industries-samples/industries-addons/fusion-industries-addons-datasynchelpers.md): Data Sync Helpers addon simplifies Fusion data synchronization: lossless ring buffers, streaming large data like photos, and full late joiner recovery.
+    - [visionOS helpers](industries-samples/industries-addons/fusion-industries-addons-visionoshelpers.md): Fusion components for building visionOS apps with Unity PolySpatial: spatial touch input, grabbing, volume mode sync, LineMesh rendering and hand configuration.
+    - [Extended Rig Selection](industries-samples/industries-addons/fusion-industries-addons-extended-rig-selection.md): Extended Rig Selection addon selects the local rig at runtime in Unity XR apps: VR or desktop rigs chosen by UI, user preference or forced value.
+    - [Blocking contact](industries-samples/industries-addons/fusion-industries-addons-blocking-contact.md): Fusion Blocking Contact addon lets surfaces block pen-like tipped objects and the grabbing hand in VR, extending the hardware grabbing system in Unity.
+    - [Magnets](industries-samples/industries-addons/fusion-industries-addons-magnets.md): Fusion addon snapping ungrabbed objects to nearby magnets in XR: attractor and attractable components, alignment axes, layer filtering and magnet coordination.
+    - [Texture Drawing](industries-samples/industries-addons/fusion-industries-addons-texturedrawing.md): Texture Drawing addon synchronizes texture edits over Fusion: concurrent multi-user drawing, shader-based rendering, interpolation and late joiner support.
+    - [Line Drawing](industries-samples/industries-addons/fusion-industries-addons-linedrawing.md): Line Drawing addon creates networked 3D drawings in Unity with Fusion: grabbable line renderer drawings, remote interpolation and late joiner support.
+    - [Sticky Notes](industries-samples/industries-addons/fusion-industries-addons-stickynotes.md): Sticky Notes addon provides a networked sticky note dispenser for Unity XR apps: draw with a pen, change colors, snap notes to magnetic surfaces with Fusion.
+    - [Meta Core integration](industries-samples/industries-addons/fusion-industries-addons-metacoreintegration.md): Fusion addon syncing Meta OVR hand states and finger tracking on Quest, enabling cross-platform networked hands with visionOS OpenXR rigs in Unity.
+    - [MX Ink Integration](industries-samples/industries-addons/fusion-industries-addons-mxinkintegration.md): Integrate the Logitech MX Ink stylus into Fusion projects: networked pen input drives shared line drawing on Meta Quest, with editor emulation and hand hiding.
+    - [Spaces](industries-samples/industries-addons/fusion-industries-addons-spaces.md): Spaces addon organizes multiplayer XR worlds with Fusion matchmaking: public and private spaces, group switching, portals between Unity scenes.
+    - [Dynamic Audio group](industries-samples/industries-addons/fusion-industries-addons-dynamic-audio-group.md): Proximity voice chat for Fusion using Photon Voice interest groups: players hear only nearby users, saving bandwidth with dynamic listening groups and filters.
+    - [Audio Room](industries-samples/industries-addons/fusion-industries-addons-audio-room.md): Divide players into audio rooms with Fusion and Photon Voice: isolated rooms, networked doors and group filtering so only same-room users hear each other.
+    - [Chat Bubble](industries-samples/industries-addons/fusion-industries-addons-chatbubble.md): Ready-to-use chat bubbles for Fusion: static and dynamic proximity-spawned bubbles built on Photon Voice audio rooms, with lock, capacity and locomotion checks.
+    - [Locomotion validation](industries-samples/industries-addons/fusion-industries-addons-locomotionvalidation.md): Validate VR locomotion in Fusion before applying moves: block forbidden zones, restricted areas and invalid teleports for XR and desktop rigs in Unity.
+    - [Social Distancing](industries-samples/industries-addons/fusion-industries-addons-social-distancing.md): Social Distancing addon for Fusion prevents players from moving too close in multiuser VR, blocking locomotion into forbidden areas with visual feedback.
+    - [Screen sharing](industries-samples/industries-addons/fusion-industries-addons-screensharing.md): Share a desktop screen in Unity XR apps with the Photon Video SDK and uWindowCapture: stream capture, remote playback, Meta Quest shader support.
+    - [3D & 2D drawing](industries-samples/industries-addons/fusion-industries-addons-3d-2d-drawing.md): Synchronize 3D drawings made with line renderers over Fusion: grabbable networked drawings, 2D board drawing, pen color selection and late joiner support.
+    - [Touch & Hover](industries-samples/industries-addons/fusion-industries-addons-touch-hover.md): Touch Hover addon for Fusion adds touch and hover interactions to objects and UI elements in VR, with beam interaction, 3D buttons, sliders and haptic feedback.
+    - [Interactive Menu](industries-samples/industries-addons/fusion-industries-addons-interactive-menu.md): Interactive Menu addon for Fusion displays a menu following grabbable objects in VR, with camera-facing orientation, obstruction avoidance and display options.
+    - [Desktop Focus](industries-samples/industries-addons/fusion-industries-addons-desktop-focus-mode.md): Desktop Focus addon for Fusion switches VR user interfaces to a mouse-optimized mode, managing focus requests, cameras and canvases for prototyping in Unity.
+    - [Feedback](industries-samples/industries-addons/fusion-industries-addons-feedback.md): Fusion Feedback addon adds haptic and audio feedback to networked VR interactions in Unity, with SoundManager, UI audio feedback and grabbable object support.
+    - [Virtual Keyboard](industries-samples/industries-addons/fusion-industries-addons-virtualkeyboard.md): Virtual alphanumeric keyboard for XR Unity apps with upper and lower case and special characters, keyboard focus management and TextMeshPro input field touch.
+    - [Structure cohesion](industries-samples/industries-addons/fusion-industries-addons-structure-cohesion.md): Collaboratively build networked structures from grabbable parts in Fusion: magnet snapping, shared authority, weight-based splitting and bandwidth options.
+    - [Subscriber - Registry](industries-samples/industries-addons/fusion-industries-addons-subscriber-registry.md): Subscriber and Registry base classes for Fusion: track availability of networked objects and make spawn order irrelevant, with callbacks on all clients.
+    - [Reconnection](industries-samples/industries-addons/fusion-industries-addons-reconnection.md): Reconnection addon lets users rejoin a Fusion session after disconnecting, identifying returning users by user id and restoring authority over their objects.
+    - [XRIT Integration](industries-samples/industries-addons/fusion-industries-addons-xritintegration.md): XRIT Integration addon brings Unity XR Interaction Toolkit to multiuser Fusion apps, syncing rigs and grabbable objects for networked VR interactions.
+    - [UI Synchronization](industries-samples/industries-addons/fusion-industries-addons-uisynchronization.md): UI Synchronization addon for Fusion syncs Unity UI components like buttons, toggles, sliders, dropdowns and scroll views across users, managing state authority.
+    - [Watch Menu](industries-samples/industries-addons/fusion-industries-addons-watchmenu.md): Watch Menu addon for Fusion creates a wrist-worn radial menu in VR that opens when the user looks at their watch, with configurable action buttons and windows.
+    - [Anchors](industries-samples/industries-addons/fusion-industries-addons-anchors.md): Detect QR code and ArUco visual markers with Fusion for colocalization and object repositioning in mixed reality, with pose stabilization on Meta Quest.
+- **Addons**
+  - [Inspector](addons/inspector.md): Fusion Inspector addon for Unity: inspect networked scene objects, prefabs and components, track RPCs, audit networked state size and traffic in real time.
+  - [Simple KCC](addons/simple-kcc.md): Add smooth 3D character movement to Fusion 2 with the Simple KCC addon: an easy-to-use kinematic character controller for responsive, networked player motion.
+  - **Advanced KCC**
+    - [Overview](addons/advanced-kcc/overview.md): Advanced KCC is a 3D kinematic character controller addon for Fusion 2 with moving platforms, render prediction, external forces, and a modular stage pipeline.
+    - [Download](addons/advanced-kcc/download.md): Here you can download sample project which includes step-by-step explanations and several gameplay oriented examples. Download addon if you are updati
+    - [Sample Project](addons/advanced-kcc/sample-project.md): Advanced KCC sample project for Fusion 2: showcase scene, movement examples, interactions, AI, playgrounds, templates, VR and NVIDIA Reflex latency tests.
+    - [Creating Character](addons/advanced-kcc/creating-character.md): The easiest way to create custom character is to create a prefab variant from default KCC prefab: Following example code sets character look rotation
+    - [Data Layer](addons/advanced-kcc/data-layer.md): Configure the Advanced KCC in Fusion 2: networked and local KCCSettings, runtime KCCData for fixed and render updates, local history and reconciliation flow.
+    - [Architecture](addons/advanced-kcc/architecture.md): Advanced KCC architecture in Fusion 2: how gameplay scripts, interaction processors, the public API and the core loop interact, with an execution flow example.
+    - [Execution](addons/advanced-kcc/execution.md): Following diagram shows the default execution order of Fusion callbacks used by KCC within a single Unity frame. Following scenarios are possible:
+    - [Movement](addons/advanced-kcc/movement.md): How the Fusion 2 Advanced KCC addon moves a character: dynamic and kinematic velocity plus external delta, depenetration, CCD sub-steps, collision filtering.
+    - [Render Behavior](addons/advanced-kcc/render-behavior.md): Compare Advanced KCC render modes in Fusion 2: interpolation, extrapolation and full render prediction, their pros and cons, and which one to use when.
+    - [Interactions](addons/advanced-kcc/interactions.md): Interaction includes detecting, registering, unregistering and updating an object that affects the KCC in some way. KCC supports two interaction types
+    - [Features](addons/advanced-kcc/features.md): These features are part of KCC internal implementation. Default state is defined by KCCSettings.Features and is also configurable in KCC inspector. Ac
+    - [Extending](addons/advanced-kcc/extending.md): Extending the KCC addon via partial class implementation is a powerful technique that allows you to enhance the functionality of existing classes with
+    - [Debugging](addons/advanced-kcc/debugging.md): Player/camera movement is a core element of almost every game and its quality significantly impacts the overall gaming experience.
+    - [Input Smoothing](addons/advanced-kcc/input-smoothing.md): To get perfectly smooth movement and camera, it is mandatory to apply input signal correctly. Following sections focus on camera look rotation based o
+    - [Known Problems](addons/advanced-kcc/known-problems.md): Known problems of the Fusion 2 Advanced KCC addon: ghost collisions with convex mesh colliders and terrain tree collisions, their causes and available fixes.
+  - [Finite State Machine](addons/fsm.md): Manage game states in Fusion 2 with the FSM addon: code-only state machines, parallel and child machines, transitions, networked state data, and debugging.
+  - **Interest Management**
+    - [Overview](addons/interest-management/overview.md): Photon Fusion excels in transmitting relevant game data to players and provides base API for Area of Interest. The Interest Management addon pushes it
+    - [Download](addons/interest-management/download.md): Download the Fusion 2 Interest Management addon and its sample project with step-by-step examples, plus Unity version requirements and AppId setup.
+    - [Sample Project](addons/interest-management/sample-project.md): Explore the Fusion 2 Interest Management addon sample project: five commented example scenes, controls, folder structure, and tips to validate player interest.
+    - [Quickstart](addons/interest-management/quickstart.md): The easiest way to integrate Interest Management addon is to add components directly on your player object/prefab: Individual components are described
+    - [Architecture](addons/interest-management/architecture.md): This section describes main components available in the Interest Management addon. The diagram above shows relationship between components from high-l
+    - [Advanced Usage](addons/interest-management/advanced-usage.md): Advanced Interest Management addon use cases in Fusion 2: custom InterestProvider by view, shoot-from-behind interest, zone overrides and spectator views.
+  - [Physics Addon 2.0](addons/physics-addon-2.0.md): Add networked physics to your Fusion 2.0 game with the Physics Addon: synchronized Rigidbody simulation, prediction, and interactions. For Fusion 2.0.x only.
+  - [Physics Addon 2.1](addons/physics-addon-2.1.md): Physics addon for Fusion 2.1 with NetworkRigidbody and RunnerSimulatePhysics: client-side prediction of rigidbodies, interpolation targets, and migration notes.
+- **Manual**
+  - [Network Runner](manual/network-runner.md): The NetworkRunner is the core of every Fusion game: it runs the simulation and connection. How to start it in Host, Server, or Shared Mode with StartGame().
+  - [Network Object](manual/network-object.md): What a NetworkObject is, how state and input authority work, and how to give any Unity GameObject a networked identity that all clients can see.
+  - [Network Behaviour](manual/network-behaviour.md): How to sync game state with NetworkBehaviour: declare [Networked] properties, detect changes, and replace MonoBehaviour patterns in Fusion multiplayer code.
+  - [Network Transform](manual/network-transform.md): Sync a NetworkObject's position, rotation, scale, and parenting across clients in Fusion 2 with NetworkTransform, including interpolation for smooth motion.
+  - **Physics**
+    - [Overview](manual/physics/physics-overview.md): Compare the approaches to networked physics in Fusion 2.1: Forecast, Forecast Disabled, and the Physics Addon.
+    - [Forecast](manual/physics/physics-forecast.md): Forecast Physics extrapolates networked rigidbodies into each client's local time, running full local physics with reconciliation for smooth interactable physics in Fusion 2.
+    - [Forecast Disabled](manual/physics/physics-forecast-disabled.md): Forecast Disabled syncs networked physics like non-physics objects with kinematic proxies in remote time - the cheapest option for non-interactable physics in Fusion 2.
+  - [Scene Loading](manual/scene-loading.md): Load, switch, and additively load Unity scenes in multiplayer with Fusion's NetworkSceneManager - a drop-in replacement for Unity's SceneManager.
+  - [Network Project Configuration](manual/network-project-config.md): Configure your Fusion 2 project with the NetworkProjectConfig asset: version, simulation settings, network conditions, and the prefab and object registries.
+  - [Network Topologies](manual/network-topologies.md): Compare the three Fusion network topologies for Unity: Dedicated Server, Client Host and Shared Authority - who holds state authority, cost and cheat safety.
+  - [Spawning](manual/spawning.md): How to instantiate prefabs across all clients with Runner.Spawn, control spawn authority, use spawn predictions, and despawn objects cleanly in Fusion.
+  - [PlayerRef](manual/playerref.md): What PlayerRef is, how it maps to connections and input authority, and how to use it to identify, look up, and manage players in a Fusion session.
+  - [Shared Mode Master Client](manual/shared-mode-master-client.md): Understand the Shared Mode Master Client in Fusion 2: the one client with authority over room-wide decisions, how it's assigned, and how to use its privileges.
+  - **Input**
+    - [Client-Server Player Input](manual/input/player-input.md): Collect and sync player input in Fusion: define an INetworkInput struct, fill it in OnInput, and read it with GetInput for tick-accurate movement.
+    - [Shared Mode Player Input](manual/input/shared-mode-input.md): Handle player input in Fusion 2 Shared Mode: read input in FixedUpdateNetwork, capture taps and mouse deltas in Update, and drive forecasted Rigidbodies.
+  - **Data Transfer**
+    - [Data Transfer](manual/data-transfer/data-transfer.md): There are four ways of transporting data between Peers in Fusion.
+    - [Networked Properties](manual/data-transfer/networked-properties.md): Sync state across clients in Fusion 2 with [Networked] properties: mark fields on a NetworkBehaviour and Fusion replicates and predicts values automatically.
+    - [Remote Procedure Calls](manual/data-transfer/rpcs.md): Send one-off networked events in Fusion 2 with RPCs: declare [Rpc] methods, target the host, clients, or specific players, with reliable or unreliable delivery.
+    - [Change Detection](manual/data-transfer/change-detection.md): Detect when [Networked] properties change in Fusion 2: use a ChangeDetector or OnChanged callbacks to run code on value changes for UI, effects, and game logic.
+    - [Data Streaming](manual/data-transfer/data-streaming.md): Sometimes it is necessary to send large amounts of data over the network, such as when synchronizing a player-built map. Neither Networked Properties
+    - [Bandwidth Limits](manual/data-transfer/bandwidth-limits.md): Learn how much data a Fusion 2.1 peer can send at once, why sending too many RPCs and other messages delays them and how to stay within the limits.
+    - [Eventual Consistency](manual/data-transfer/eventual-consistency.md): Fusion relies on the transfer of game state from an authority to all of the other clients. The state contains everything needed for the client to repl
+  - **Sync Components**
+    - [NetworkTRSP](manual/sync-components/network-trsp.md): NetworkTRSP is the Fusion 2 base class for NetworkTransform and NetworkRigidbody: IsMainTRSP, Area of Interest override, and state authority change correction.
+    - [Network Mecanim Animator](manual/sync-components/network-mecanim-animator.md): Sync Unity Animator parameters and states in Fusion 2 with NetworkMecanimAnimator: forward-only replication from State Authority to proxies, SetTrigger tips.
+    - [Addon Sync Components](manual/sync-components/addon-sync-components.md): There are additional synchronization components which are packaged separately from Fusion as Add-ons.
+  - **Fusion Types**
+    - [INetworkStruct](manual/fusion-types/inetworkstruct.md): Define custom networked value types in Fusion 2 with INetworkStruct: blittable structs you can use in [Networked] properties, RPCs, and network collections.
+    - [Network Collections](manual/fusion-types/network-collections.md): Use networked collections in Fusion 2: NetworkArray, NetworkList, NetworkDictionary, and NetworkString as [Networked] properties for replicated, synced data.
+    - [TickTimer](manual/fusion-types/ticktimer.md): TickTimer is Fusion's bandwidth-friendly networked timer: create it from seconds or ticks, check Expired and RemainingTime, and reset it in [Networked] state.
+  - **Connection And Matchmaking**
+    - [Regions](manual/connection-and-matchmaking/regions.md): Photon Cloud regions explained: available region codes and hosting locations, how clients select the best region by ping, and the region allowlist per AppId.
+    - [Matchmaking API](manual/connection-and-matchmaking/matchmaking.md): Match players into sessions with Fusion: session properties, custom lobbies, region selection, and JoinRandom - matchmaking patterns with code examples.
+    - [Port Numbers](manual/connection-and-matchmaking/tcp-and-udp-port-numbers.md): All TCP and UDP ports used by Photon: Name Server, Master and Game Server ports per protocol - what to whitelist in firewalls for Cloud and self-hosted servers.
+    - [Photon Connection Lost & Quick Reconnect](manual/connection-and-matchmaking/lost-connection-handling.md): Handle Photon Cloud disconnects in Fusion Client/Server modes: quick re-join, the NetworkRunner.CloudConnectionLost callback and the CloudConnectionLostMode.
+    - [Disconnect Info](manual/connection-and-matchmaking/disconnect-info.md): Find out why a Fusion peer disconnected or a NetworkRunner shut down: DisconnectInfo members, Fusion connection and Plugin reasons, and kick tokens.
+    - [Client Server Connection Process](manual/connection-and-matchmaking/connection-process.md): How Fusion clients reach a server: session creation via the Photon Cloud, STUN reflexive addresses, direct UDP connection, relay fallback and failure handling.
+    - **Authentication**
+      - [Overview](manual/connection-and-matchmaking/authentication/overview-auth.md): Why and how to authenticate Photon users: available providers from Steam to your own backend, the risks of anonymous access, and how to pick the right option.
+      - [Custom Authentication](manual/connection-and-matchmaking/authentication/custom-authentication.md): Authenticate Photon users against your own backend: how the custom authentication flow works, dashboard setup, response formats and sample providers on GitHub.
+      - [Epic EOS Authentication](manual/connection-and-matchmaking/authentication/epic-eos-auth.md): Set up Epic Online Services authentication for your Photon application: configure the EOS provider in the dashboard and verify player identity tokens.
+      - [Facebook Authentication](manual/connection-and-matchmaking/authentication/facebook-auth.md): Set up Facebook authentication for your Photon application: create the Facebook app, configure the provider and confirm Meta login tokens on connect.
+      - [Oculus Authentication](manual/connection-and-matchmaking/authentication/oculus-auth.md): Set up Oculus authentication for your Photon application: configure the provider with your Oculus app ID and secret in the dashboard or on Photon Server.
+      - [Steam Authentication](manual/connection-and-matchmaking/authentication/steam-auth.md): Set up Steam authentication for your Photon application: configure the provider with your Steam App ID, then verify Steamworks session tickets in client code.
+      - [VIVEPORT Authentication](manual/connection-and-matchmaking/authentication/viveport-auth.md): Set up VIVEPORT authentication for your Photon application: add the HTC Vive provider with your VIVEPORT app ID and secret via dashboard or Photon Server.
+      - [PlayFab Integration](manual/connection-and-matchmaking/authentication/playfab.md): Integrate PlayFab with Photon: dashboard configuration, PlayFab custom authentication with client code, and webhooks setup to use both services together.
+  - **Testing And Tooling**
+    - [Fusion Statistics 2.0](manual/testing-and-tooling/fusion-statistics-2.0.md): Fusion Statistics consists of a set of UI components for monitoring useful Fusion telemetry. The FusionStatistics component is the primary component f
+    - [Fusion Statistics 2.1](manual/testing-and-tooling/fusion-statistics-2.1.md): Fusion Statistics consists of a set of UI components for monitoring useful Fusion telemetry. The FusionStatistics component is the primary component f
+    - [Multi-Peer Mode](manual/testing-and-tooling/multipeer.md): Run several independent NetworkRunners in one Unity Editor with Fusion Multi-Peer mode: test multiple clients without builds and control runner visibility.
+    - [Simulating Network Conditions](manual/testing-and-tooling/simulating-network-conditions.md): Simulate latency, jitter and packet loss in Fusion 2 with the built-in Network Conditions settings of the debug dll, or use Clumsy with the release build.
+    - [Breakpoint Support](manual/testing-and-tooling/breakpoint-support.md): Starting from version 2.0.5, the Fusion SDK introduces enhanced support for breakpoints, specifically designed to improve the debugging experience. Th
+  - **Advanced**
+    - [Advanced Spawning](manual/advanced/advanced-spawning.md): Customize spawning in Fusion 2 with INetworkObjectProvider: add object pooling, create network objects at runtime and bake them with NetworkObjectBaker.
+    - [Connection Encryption](manual/advanced/encryption.md): Connection encryption in Fusion 2: authentication data and user IDs are encrypted by default, the Datagram Encryption plugin is optional and rarely necessary.
+    - [Interest Management](manual/advanced/interest-management.md): Cut bandwidth in Fusion 2 with Interest Management: Object Interest (Area of Interest, Global, Explicit), Behaviour Interest via ReplicateTo, Send Priority.
+    - [Send Priority](manual/advanced/send-priority.md): Lower the send rate of individual NetworkObjects in Fusion 2.1 with Send Priority, set globally or per player for distance-based bandwidth reduction.
+    - [Simulation Behaviour](manual/advanced/simulation-behaviour.md): Use SimulationBehaviour in Fusion 2 to access FixedUpdateNetwork and Render without a NetworkObject: register via NetworkRunner.AddGlobal, spawner example.
+    - [Time Synchronization](manual/advanced/time-synchronization.md): Fusion makes player actions feel immediate through a combination of having clients try to predict what happens before being told by the server and the
+    - [Lag Compensation](manual/advanced/lag-compensation.md): Land fair hits in fast Fusion 2 shooters with lag compensation: server-side hitbox rewind so shots register against where clients actually saw their targets.
+    - [Networking Fusion Object Types](manual/advanced/networking-fusion-object-types.md): Sync NetworkObject and NetworkBehaviour references as Networked Properties in Fusion 2, or use NetworkId and NetworkBehaviourId to tell null from unresolved.
+    - [Network Buffers](manual/advanced/network-buffers.md): Read Fusion 2 state snapshots with NetworkBehaviourBuffer and PropertyReader, interpolate between them, and track networked property changes via ChangeDetector.
+    - [NetworkObjectProvider](manual/advanced/network-object-provider.md): Use INetworkObjectProvider in Fusion 2 to control how spawned NetworkObjects are created: default provider, object pooling and baking custom objects at runtime.
+    - [Network Object State IL Weaving](manual/advanced/network-object-weaving.md): To maintain simplicity when writing networked code, Photon Fusion manages all the underlying interactions between Network Object properties and the in
+    - [Dashboard Configuration](manual/advanced/dashboard-config.md): Fusion provides extra configuration via the Photon Dashboard for specific game and server related variables. Default is false. This enables control ov
+    - [Webhooks](manual/advanced/webhooks.md): Set up Fusion 2 webhooks to receive CreateGame, JoinGame, LeaveGame and CloseGame calls from the Photon Cloud, override room properties and set the tick rate.
+    - [Custom Realtime Client](manual/advanced/custom-realtime-client.md): Starting with Fusion 2.1, it is possible to use a custom Realtime Client with Fusion, enabling advanced use cases not yet covered by the Fusion API. T
+- **Concepts And Patterns**
+  - [Animation](concepts-and-patterns/animation.md): Choose between render accurate and tick accurate animations in Fusion 2: Animator, Animancer, NetworkMecanimAnimator, Playables, FSM sync and lag compensation.
+  - [Optimizations](concepts-and-patterns/optimizations.md): Optimize Fusion 2 CPU and bandwidth: pool spawned NetworkObjects to cut allocations, tune interest management and tick rate, and profile your multiplayer game.
+  - [Fusion Update Loop](concepts-and-patterns/fusion-update-loop.md): The execution loops for Fusion can be broken down into three main loops: The following sections will present these three loops and the order in which
+  - [Dedicated Servers](concepts-and-patterns/dedicated-server-overview.md): Run Fusion 2 games on dedicated servers: how the client-server topology works, headless Unity builds, hosting providers, and server-authoritative multiplayer.
+  - [Networking Controller Code](concepts-and-patterns/networked-controller-code.md): Where controller code goes in Fusion 2: simulate in FixedUpdateNetwork in Host or Server Mode and avoid Update aliasing in Shared Mode with a hybrid controller.
+  - [Reliability Exceptions](concepts-and-patterns/reliability-exceptions.md): Learn when Fusion 2 cannot guarantee delivery: property changes lost to eventual consistency, shared mode prediction, and RPCs dropped on spawn or despawn.
+  - [Network Simulation Loop](concepts-and-patterns/network-simulation-loop.md): How Fusion 2's tick-based network simulation loop works: fixed time steps, client-side prediction, resimulation, and where your NetworkBehaviour code runs.
+  - [Voice Chat](concepts-and-patterns/voice-chat.md): Add voice chat to your Fusion 2 game: Fusion doesn't stream audio itself, so integrate Photon Voice for proximity and team voice tied to network objects.
+- **Consoles**
+  - [Overview](consoles/overview.md): How to develop with Photon on gaming consoles: credentials verification for PlayStation, Xbox and Nintendo Switch, plus access to SDK downloads and docs.
+- **Troubleshooting**
+  - [Frequently Asked Questions](troubleshooting/faq.md): Photon FAQ: choosing between Fusion, Quantum and Realtime, Photon Cloud, billing and CCU questions, plus answers to the most common technical issues.
+  - [Known Issues](troubleshooting/known-issues.md): Known issues with Photon on various platforms and engine versions: broken Unity versions, endless compile errors on import, running in background and more.
+  - [Subscription Error Cases](troubleshooting/subscription-error-cases.md): Photon Cloud errors caused by your subscription: unknown or archived AppId, CCU limit reached and plugin mismatch - what clients receive and how to fix each.
+  - [Analyzing Disconnects](troubleshooting/analyzing-disconnects.md): Disconnected from Photon? What client timeouts, server timeouts and failed connections mean, common causes and fixes - first aid for dropped connections.
+- **Gaming Circle**
+  - [Samples Overview](https://www.photonengine.com/samples)
+  - [Photon Circle Discord](gaming-circle/circle-discord.md): The Photon Circle Discord is the exclusive hub for Circle members: direct help from Photon engineers, announcements, and private team channels.
+- **Reference**
+  - [Glossary](reference/glossary.md): Plain-language definitions of every Photon term: room, lobby, CCU, master client, actor number, interest groups, regions, and more.
+  - [Open Source Software at Photon](reference/open-source-software.md): Open source and third-party software used across Photon SDKs, Photon Server and the Photon Cloud backend, with license lists for each product.
+  - [Photon Application Analytics](reference/counter-analytics.md): Track your Photon application with built-in analytics counters: CCU and more per region and timespan, with zoomable graphs in the Photon Dashboard.
+  - [STUN Servers](reference/stun-servers.md): What a STUN server is, how Fusion uses STUN for NAT traversal and direct peer connections, how to set a custom STUN server, plus a list of public STUN servers.
+  - [API Reference](https://doc-api.photonengine.com/en/fusion/v2/index.html)
+- **Video Tutorials**
+  - [Network Properties](video-tutorials/network-properties.md): Learn Fusion 2 Networked properties: sync player color with the [Networked] attribute, update visuals with OnChangedRender, and send only a compact byte index.
+  - [Handling Projectiles](video-tutorials/handling-projectiles.md): Three ways to handle projectiles in Fusion 2 Shared Mode: NetworkTransform objects, data-driven trajectories, and visual-only bullets from a Networked buffer.
+  - [Ready Sync Lobby](video-tutorials/ready-sync-lobby.md): Build an in-room lobby in Fusion 2 Shared Mode: keep player data in a NetworkDictionary, sync ready states via RPC, and let the Master Client start the match.
+  - [Fusion Inspector](video-tutorials/fusion-inspector.md): Video tutorial for the Fusion Inspector addon: audit scene objects, prefabs and NetworkBehaviours, filter by State Authority, and find frequent state changes.
+  - [Sync Animations](video-tutorials/sync-animations.md): Sync animations in Fusion 2 Shared Mode: compare NetworkMecanimAnimator with Networked properties, buffer attack input, and update the Animator in Render().
+  - [Shared Mode Rpcs](video-tutorials/shared-mode-rpcs.md): Fusion 2 RPCs in Shared Mode: RpcSources and RpcTargets, targeted RPCs with [RpcTarget], requests to the Master Client, and when to use Networked state instead.
+  - [Forecast Physics](video-tutorials/forecast-physics.md): Forecast Physics in Fusion 2 Shared Mode: enable it globally and per NetworkTransform, transfer State Authority by distance, and push networked Rigidbody balls.
+  - [Proximity Voice Chat](video-tutorials/proximity-voice-chat.md): Add proximity voice chat to Fusion 2: set up FusionVoiceClient, VoiceNetworkObject, Recorder and Speaker, then use a 3D AudioSource for distance falloff.
+  - [Area Of Interest](video-tutorials/area-of-interest.md): Area of Interest in Fusion 2 Shared Mode: enable Interest Management, register a player AOI with AddPlayerAreaOfInterest and hide objects that leave interest.

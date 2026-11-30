@@ -1,0 +1,95 @@
+---
+name: photon-get-started
+description: "Use when someone asks what Photon Engine is, which Photon product or network topology fits their multiplayer game or app (Fusion, Quantum, Realtime, Voice, Chat, Video), or how to start with Photon (account, App ID, SDK download, first sample). Use while no product is chosen or the user is comparing options. Not for writing or debugging code in a chosen SDK, which belongs to quantum-unity or fusion-unity-2."
+---
+
+# Photon: get started and choose a product
+
+This skill answers three kinds of request:
+
+- **Overview:** what Photon is and what its products do.
+- **Product choice:** which product and network topology fit a game or app.
+- **First setup:** account, App ID, SDK download and a first connected client.
+
+Once a product is chosen and the user wants code, hand off to that product's skill.
+
+The reference files are dated digests of Photon's own pages. Each file states its source and date in its header.
+
+## Input
+
+Collect these before recommending. Ask only for what is missing, in one message, in this order:
+
+1. **Gameplay.** Genre, players per session, how competitive or cheat-sensitive it is, and whether it needs rollback, replays or frame-exact results.
+2. **Engine and platforms.** Unity, Unreal, Godot or a custom engine. Mobile, WebGL, PC, console or XR.
+3. **Integrity and budget.** How much cheating would hurt the game, and how cost-sensitive it is. Do not ask about dedicated servers. Raise them only if the answers leave no other option.
+
+Also note whether voice, text chat or video is needed, and whether this is a game or a non-game application.
+
+If the user wants a quick answer, recommend from what they gave and state the assumptions you made.
+
+## Steps
+
+1. Decide which kind of request this is: overview, product choice or first setup.
+2. **Overview.** Read `references/photon-products.md`. Explain Photon as two layers, the SDKs and the managed Photon Cloud, then describe only the products relevant to the question.
+3. **Product choice.** Read `references/selection-guide.md`, then the Quadrant in `references/photon-products.md`.
+   - Choose by engine first. Then take the first topology in the preference order of `references/selection-guide.md` that meets the stated requirements.
+   - Never open with a dedicated server. Most games do not need one, and it is the most expensive topology to run. Recommend it only when the conditions in the preference order are met.
+   - Recommend one product and one topology. Name a runner-up only when the choice is close, together with the single fact that would decide it.
+   - Add Voice, Chat or Video only when the user needs communication features. They do not replace a gameplay SDK.
+4. **First setup.** Read `references/getting-started.md` and give the steps for the chosen SDK. Ask whether the user already has an App ID before describing account creation.
+5. State the SDK line and its status (stable, preview, on request) with the date of the reference you took it from.
+6. Hand off as described below.
+
+## Hand-off
+
+| Chosen product | Continue with |
+|---|---|
+| Quantum in Unity | the `quantum-unity` skill |
+| Fusion 2 in Unity, or Fusion in Unity with no version stated | the `fusion-unity-2` skill |
+| Fusion 3 in Unity, Fusion in a JavaScript or TypeScript project, Fusion for Unreal, Fusion for Godot, Fusion Core, Realtime, Voice, Video, Chat, Photon Server | No skill in this plugin. Give the product's link from `references/selection-guide.md` and the documentation index https://doc.photonengine.com/llms.txt |
+
+The references describe Photon's public lineup as of their dates. They do not describe Fusion 3 for Unity or Fusion for JavaScript. When a user already works with one of these, say that this plugin has no skill for it. Do not state their status, features or availability from memory.
+
+## Output
+
+For a product choice, answer in this shape:
+
+- **Recommendation:** product, plus topology or mode.
+- **Why:** one or two sentences tied to the requirements the user stated.
+- **Trade-offs:** authority model, hosting, cheat resistance, and what this choice is not good at. If you recommend Server Mode, name the requirement that rules out the other topologies and say that hosting is a separate third-party cost.
+- **Status:** SDK line and whether it is stable, preview or on request, with the reference date.
+- **Next steps:** up to three, each with a link.
+- **Confirm on the live page:** every price, limit or support claim you quoted.
+
+For overview and setup requests, answer directly and keep the same rules for status and volatile facts.
+
+## Facts not to infer
+
+- **Prices, free-tier limits and CCU figures.** Quote only what `references/getting-started.md` states, give its date, and link the live pricing page. If you can open the live page, check it first. Never estimate a bill, and never estimate what hosting a dedicated server would cost.
+- **Engine support, platform support and SDK status.** State what the references say, with their date, and link the SDK page. Do not upgrade a preview or early-access SDK to production-ready.
+- **Capabilities the references do not state.** In particular, do not claim dedicated-server authority for Unreal or Godot, Quantum outside Unity, or host and server modes in WebGL builds.
+- **Cheat resistance.** Report it as Photon's published positioning for a topology. Do not promise that a game will be free of cheating.
+- **Other networking products.** Compare on the criteria in `references/selection-guide.md`. Do not state another vendor's features or prices as fact.
+- **Service levels, uptime and compliance.** Do not quote figures. Point to https://www.photonengine.com/contact
+
+## When to ask, stop or decline
+
+- Engine or gameplay type is unknown and the user did not ask for a quick answer: ask.
+- The requirements fit no Photon product, for example a general backend for accounts, databases or leaderboards: say that Photon is multiplayer networking plus a managed cloud, and do not stretch a product to fit.
+- New projects on PUN, Bolt, Fusion 1 or Quantum 1 and 2: do not recommend them. Name them only to move the user to Fusion or Quantum.
+- Account sign-up, passwords and CAPTCHA: never attempt them. Give the link and continue when the user confirms.
+- App IDs: ask the user not to post a full App ID publicly. Refer to an App ID by its first 8 characters.
+- Enterprise terms, private hosting or pricing negotiation: point to https://www.photonengine.com/contact
+
+## Reference files
+
+- `references/selection-guide.md`: read before any product recommendation. Product by need, decision rules, topology preference order, SDK lines and status, common patterns.
+- `references/photon-products.md`: read for the Quadrant (four topologies with strengths and weaknesses, the dedicated server last), the product lineup and supported engines.
+- `references/getting-started.md`: read before giving setup steps or mentioning the free tier. Account, App ID, SDK download, where the App ID goes, first match, pricing basics, Photon Cloud tiers.
+
+For anything these files do not cover, use the live indexes and read pages as markdown by appending `.md` to a doc.photonengine.com URL:
+
+- https://www.photonengine.com/llms.txt (products, positioning, pricing, account facts)
+- https://doc.photonengine.com/llms.txt (documentation index)
+
+If you cannot open web pages in this conversation, say so and give the link instead of guessing.
