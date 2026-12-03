@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "photon",
-  "version": "0.3.2",
-  "description": "Skills for building multiplayer games with Photon Engine: choose a Photon product and network topology, then write, review and debug Photon Quantum and Photon Fusion code.",
+  "version": "0.6.0",
+  "description": "Skills for building multiplayer games with Photon Engine: choose a Photon product and network topology, then write, review and debug Photon Quantum and Photon Fusion code in Unity, Photon Fusion code in Godot and Photon Realtime Core code in JavaScript and TypeScript.",
   "author": {
     "name": "Photon Engine",
     "email": "hello@photonengine.com",
@@ -15,8 +15,12 @@
     "netcode",
     "game-development",
     "unity",
+    "godot",
+    "javascript",
+    "typescript",
     "fusion",
-    "quantum"
+    "quantum",
+    "realtime"
   ],
   "extensions": {
     "com.openai": {
@@ -24,7 +28,7 @@
       "interface": {
         "displayName": "Photon",
         "shortDescription": "Multiplayer SDK guidance",
-        "longDescription": "Plan and build real-time multiplayer games with Photon Engine. Ask which Photon product and network topology fit your game, how to create an App ID and run a first match, or get help writing, reviewing and debugging code for Photon Quantum in Unity and Photon Fusion in Unity. The Quantum and Fusion skills include the SDK manual. They read the documentation inside your project when it is present, the packaged manual otherwise, and Photon's online documentation as the last source.",
+        "longDescription": "Plan and build real-time multiplayer games with Photon Engine. Ask which Photon product and network topology fit your game, how to create an App ID and run a first match, or get help writing, reviewing and debugging code for Photon Quantum in Unity, Photon Fusion in Unity, Photon Fusion in Godot and Photon Realtime Core in JavaScript and TypeScript. The Quantum, Fusion and Realtime Core skills include the SDK manual. They read the documentation inside your project when it is present, the packaged manual otherwise, and Photon's online documentation as the last source.",
         "developerName": "Photon Engine",
         "category": "Developer Tools",
         "capabilities": [],
@@ -35,7 +39,9 @@
         "defaultPrompt": [
           "Which Photon product and topology fit my multiplayer game?",
           "Help me add a new system to my Photon Quantum game.",
-          "Explain Fusion Shared, Host and Server mode for my Unity game."
+          "Explain Fusion Shared, Host and Server mode for my Unity game.",
+          "Set up Photon Fusion in my Godot project and spawn a player.",
+          "Connect and join a room with Photon Realtime Core in TypeScript."
         ],
         "brandColor": "#004480",
         "brandColorDark": "#72CBFF",
@@ -43,7 +49,7 @@
         "logo": "./assets/logo.png"
       },
       "publication": {
-        "release_notes": "First release. Three skills: Photon product and topology choice with first setup, Quantum 3 for Unity, and Fusion 2 for Unity."
+        "release_notes": "New skill: Realtime Core 6 for JavaScript and TypeScript (the npm package @photonengine/realtime-core), for browsers and Node.js, with the manual included. The other skills now hand Realtime Core questions in JavaScript and TypeScript to it."
       }
     }
   }

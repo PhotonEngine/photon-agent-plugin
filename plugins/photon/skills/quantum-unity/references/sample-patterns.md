@@ -404,13 +404,26 @@ Read: [`manual/input.md`](docs/manual/input.md), [`manual/commands.md`](docs/man
 
 ## 10. Startup: `QuantumStartUI` by default
 
-- For a simple game or a prototype, use the SDK's `QuantumStartUI` to connect and start. For a full game with a main menu, use the Quantum Menu (the sample menu).
+- The SDK ships two ready-made menus. Use one of them before writing any menu or connection UI:
+  - **Start UI** (`QuantumStartUI`), built into the SDK under `Assets/Photon/Quantum/Runtime/StartUI/`: a small connection panel on top of the game scene. Use it for a simple game or a prototype.
+  - **Quantum Menu** (the sample menu), bundled in the SDK as `Assets/Photon/Quantum/PackageResources/Quantum-Menu.unitypackage`: a full main menu with name entry, region, party code, scene selection and settings. Use it for a game with a main menu.
 - Keep a `QuantumRunnerLocalDebug` in the game scene for offline play and tests. It disables itself while an active `QuantumStartUI` is in the scene, so both can stay.
-- Write no connection or menu code of your own: no `OnGUI` menu and no hand-made matchmaking.
+- Avoid to write connection or menu code of your own: avoid `OnGUI` menu and no hand-made matchmaking. To change the look or flow, customize the SDK's menu.
+
+**Both menus need the TextMeshPro Essential Resources.** Their prefabs use the `LiberationSans SDF` font from TextMeshPro's essential resources, which a new project does not have. Without them the menu text has no font and stays blank. A missing font is no reason to write a menu of your own: import the resources once, after `com.unity.ugui` is resolved and before adding either menu.
+
+- With the user: `Window > TextMeshPro > Import TMP Essential Resources`.
+- From an editor script in batch mode:
+  ```csharp
+  var ugui = UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.unity.ugui");
+  AssetDatabase.ImportPackage(ugui.resolvedPath + "/Package Resources/TMP Essential Resources.unitypackage", false);
+  ```
+- The import creates `Assets/TextMesh Pro/`. Let it finish before the next step, for example by running it in its own batch run.
+- On Unity versions before 2023.2, TextMeshPro is the separate `com.unity.textmeshpro` package. Use that package name in the call.
 
 **Adding the Start UI from an editor script (batch mode):**
 
-1. Add the `com.unity.ugui` package to `Packages/manifest.json`. The SDK compiles the Start UI code only under the `QUANTUM_ENABLE_UGUI` define, which the `versionDefines` of `Quantum.Unity.asmdef` and `Quantum.Unity.Editor.asmdef` set when `com.unity.ugui` is installed. Let Unity resolve the package and recompile before the next step, for example in a separate batch run.
+1. Add the `com.unity.ugui` package to `Packages/manifest.json`. The SDK compiles the Start UI code only under the `QUANTUM_ENABLE_UGUI` define, which the `versionDefines` of `Quantum.Unity.asmdef` and `Quantum.Unity.Editor.asmdef` set when `com.unity.ugui` is installed. Let Unity resolve the package and recompile before the next step, for example in a separate batch run. Then import the TextMeshPro Essential Resources as described above.
 2. Set up the `QuantumRunnerLocalDebug` first: its `RuntimeConfig` (map, systems, configs) and `LocalPlayers` (with `PlayerAvatar`). The Start UI copies them.
 3. Open the game scene from an editor script and call `QuantumEditorMenuCreateScene.AddStartUI()`. The menu equivalent is `Tools > Quantum > Setup > Add Start UI To Current Scene`. The call:
    - creates a Canvas with the `QuantumStartUI` prefab
@@ -428,6 +441,19 @@ EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
 ```
 
 By default the Start UI derives the app version from `AppVersionMachineId`, so only builds from the same machine are matched together. When players use builds from different machines, clear `AppVersionMachineId` and set `AppVersionOverride` on the `QuantumStartUIConnection`. Both are serialized fields: set them in the inspector, or through `SerializedObject` from an editor script.
+
+**Adding the Quantum Menu (the bundled sample menu):**
+
+1. Import the package that ships with the SDK. With the user: the Quantum Hub, or `Assets > Import Package > Custom Package`. From an editor script in batch mode:
+   ```csharp
+   AssetDatabase.ImportPackage("Assets/Photon/Quantum/PackageResources/Quantum-Menu.unitypackage", false);
+   ```
+   It needs the `com.unity.ugui` package, which also provides TextMeshPro on Unity 6, and the TextMeshPro Essential Resources described above.
+2. The import creates `Assets/Photon/QuantumMenu/` with the menu scene `QuantumSampleMenu.unity`, the prefab `Runtime/RuntimeAssets/QuantumMenu.prefab` with its `QuantumMenuUIController`, the connection behaviour `QuantumMenuConnectionBehaviourSDK`, and the config `QuantumMenuConfig.asset`.
+3. Make the game scene selectable: add an entry for it to the `AvailableScenes` list of `QuantumMenuConfig`, with its name, scene path, preview, Quantum map and `SystemsConfig`. The config's inspector buttons `AddCurrentSceneToAvailableScenes` and `InitializeAllBuildSettingsScenes` fill entries automatically. Set the player count in the same config.
+4. Put the menu scene first in the build settings and the game scenes after it.
+
+The package lives in the SDK folder, so an SDK upgrade replaces `Assets/Photon/QuantumMenu/`. Keep your own scene info assets and any menu changes outside that folder, as described on the manual page.
 
 Read: [`manual/game-session/start-ui.md`](docs/manual/game-session/start-ui.md), [`manual/sample-menu/sample-menu-customization.md`](docs/manual/sample-menu/sample-menu-customization.md)
 

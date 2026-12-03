@@ -1,0 +1,8 @@
+doc.photonengine.com-fusion-godot-v3-en-us-2026-12-02
+generated: 2026-12-02
+source: https://doc.photonengine.com/fusion-godot/
+index: https://doc.photonengine.com/llms-fusion-godot.md
+product: fusion-godot
+version: v3-shared-authority, v3-client-server
+language: en-us
+pages: 48

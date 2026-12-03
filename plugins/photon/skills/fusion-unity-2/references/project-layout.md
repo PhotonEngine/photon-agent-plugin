@@ -16,6 +16,8 @@ Written for Fusion 2.1.5 Release Candidate, build 2599. Paths are relative to th
 | `Assets/Photon/Fusion/Runtime/`, `Editor/`, `CodeGen/` | The Unity integration and the weaver, as C# source |
 | `Assets/Photon/Fusion/Resources/NetworkProjectConfig.fusion` | Project settings. The project's own file |
 | `Assets/Photon/Fusion/Resources/PhotonAppSettings.asset` | App ID and connection settings. The project's own file |
+| `Assets/Photon/FusionMenu/Photon-Fusion-Menu-<version>.unitypackage` | The SDK's ready-made main menu, not yet imported. See "Menu and connection UI" in `common-tasks.md` |
+| `Assets/Photon/FusionDemos/Photon-Fusion-Intro-Shared-<version>.unitypackage` | The Intro sample, a small Shared Mode game, not yet imported |
 
 Game code goes anywhere outside `Assets/Photon/`. An SDK update deletes the `Photon` folder and imports the new package, and the two settings files under `Resources` are then restored from source control.
 
@@ -24,6 +26,12 @@ Game code goes anywhere outside `Assets/Photon/`. An SDK update deletes the `Pho
 | Object | Open with | Holds |
 |---|---|---|
 | `PhotonAppSettings` | `Tools > Fusion > Realtime Settings` | App ID, region and connection settings. Code can override them through `StartGameArgs` |
+
+## The App ID: works out of the box
+
+- The App ID goes in the `PhotonAppSettings` asset, `Assets/Photon/Fusion/Resources/PhotonAppSettings.asset`, field `AppSettings.AppIdFusion`. `FusionBootstrap`, the Fusion Menu and `NetworkRunner.StartGame` read it from there.
+- A delivered build must play online when started normally. Never make online play depend only on an environment variable, a command-line argument or a file the user must create. An optional override, for example through `StartGameArgs.CustomPhotonAppSettings`, is fine as long as the default works.
+- Getting an App ID belongs to the `photon-get-started` skill. Ask the user for it, and never invent one.
 | `NetworkProjectConfig` | `Tools > Fusion > Network Project Config` | Tick rate, peer mode (single or multiple), assemblies to weave, prefab table, lag compensation |
 | `StartGameArgs` | In code | Per-session settings passed to `NetworkRunner.StartGame()`: `GameMode`, session name, scene, player count, session properties |
 | `NetworkRunner` prefab or scene object | In the scene | Holds the scene manager, the object provider and the `INetworkRunnerCallbacks` |

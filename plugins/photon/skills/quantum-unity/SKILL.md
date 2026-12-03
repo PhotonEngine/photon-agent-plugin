@@ -1,6 +1,6 @@
 ---
 name: quantum-unity
-description: "Use for Photon Quantum 3 in Unity (deterministic predict/rollback): building, starting or prototyping a new multiplayer game with Quantum, writing, reviewing or debugging simulation code, .qtn declarations, systems, input, commands, events, views and simulation tests, or tracking down a desync. Not for Photon Fusion, which belongs to fusion-unity-2. Not for choosing between Photon products, which belongs to photon-get-started."
+description: "Use for Photon Quantum 3 in Unity (deterministic predict/rollback): building, starting or prototyping a new multiplayer game with Quantum, writing, reviewing or debugging simulation code, .qtn declarations, systems, input, commands, events, views and simulation tests, or tracking down a desync. Not for Photon Fusion, which belongs to fusion-unity-2 in Unity and to fusion-godot-3 in Godot. Not for choosing between Photon products, which belongs to photon-get-started."
 ---
 
 # Photon Quantum 3 for Unity
@@ -11,6 +11,10 @@ Every change therefore belongs to one of two sides:
 
 - **Simulation:** deterministic gameplay code. Strict rules apply.
 - **View:** Unity-side code that reads simulation state and shows it.
+
+## Choose the topology first
+
+Settle the product and the topology with the user before writing code for a new game. They are the most important decisions in a multiplayer project and are very hard to change later. Follow "Choose the topology first" in the `photon-get-started` skill: ask about the game, list the options with their trade-offs, check that Quantum fits, and wait for the user to confirm.
 
 ## Scope and versions
 
@@ -64,6 +68,7 @@ Say which of the three sources your answer is based on, and name or link the man
    - Put simulation code under `Assets/QuantumUser/Simulation`.
    - Register every new system in the `SystemsConfig` asset.
    - Never edit files under `Assets/Photon/Quantum/`.
+   - For connecting and starting a game, use the SDK's Start UI or its bundled Quantum Menu. Both need the TextMeshPro Essential Resources imported first. See `references/sample-patterns.md`, section 10.
 6. Carry out the follow-up actions the change needs, or list them for the user: run the codegen, bake the map, register the system.
 7. Verify as described in `references/common-tasks.md`: compile, run simulation tests, then local play mode.
 
@@ -91,5 +96,6 @@ Say which of the three sources your answer is based on, and name or link the man
 
 - The request needs code that breaks a determinism rule, for example `float` math, Unity physics or `System.Random` inside the simulation: do not write it. Explain the rule and offer the deterministic alternative.
 - The request means editing `Assets/Photon/Quantum/**` or any `Generated` folder: decline and explain where the change belongs instead.
-- The question is about Photon Fusion: Fusion 2 in Unity is the `fusion-unity-2` skill. This plugin has no skill for other Fusion SDKs.
+- The question is about Photon Fusion: Fusion 2 in Unity is the `fusion-unity-2` skill and Fusion 3 in Godot is the `fusion-godot-3` skill. This plugin has no skill for other Fusion SDKs.
+- The question is about Photon Realtime Core in a JavaScript or TypeScript project: that is the `realtime-core-js-6` skill.
 - The project uses Quantum 1 or 2: do not generate code. Point to the migration guide.

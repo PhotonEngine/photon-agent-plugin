@@ -1,0 +1,10 @@
+interface:
+  display_name: "Realtime Core JS"
+  short_description: "Write, review and debug Photon Realtime Core code in JS and TS"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#F7DF1E"
+  default_prompt: "Help me connect and join a room with Photon Realtime Core in TypeScript."
+
+policy:
+  allow_implicit_invocation: true

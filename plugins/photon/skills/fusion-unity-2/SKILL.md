@@ -1,6 +1,6 @@
 ---
 name: fusion-unity-2
-description: "Use for Photon Fusion 2 in Unity (state synchronization with Shared, Host or Server mode): setting up, writing, reviewing or debugging Fusion 2 networking code such as NetworkRunner, NetworkObject, NetworkBehaviour, [Networked] properties, FixedUpdateNetwork, RPCs, spawning, input and the weaver. Also use for a Fusion question in Unity that does not state the version. Not for Fusion 3 in Unity and not for Fusion in JavaScript or TypeScript. Not for Photon Quantum, which belongs to quantum-unity."
+description: "Use for Photon Fusion 2 in Unity (state synchronization with Shared, Host or Server mode): setting up, writing, reviewing or debugging Fusion 2 networking code such as NetworkRunner, NetworkObject, NetworkBehaviour, [Networked] properties, FixedUpdateNetwork, RPCs, spawning, input and the weaver. Also use for a Fusion question in Unity that does not state the version. Not for Fusion 3 in Unity and not for Fusion in JavaScript or TypeScript. Not for Fusion in Godot, which belongs to fusion-godot-3. Not for Photon Quantum, which belongs to quantum-unity."
 ---
 
 # Photon Fusion 2 for Unity
@@ -15,6 +15,10 @@ A game runs in one mode, chosen by `GameMode` in `NetworkRunner.StartGame()`:
 
 The correct pattern for authority, input and spawning differs between Shared Mode and Host or Server Mode. Establish the mode before writing such code.
 
+## Choose the topology first
+
+Settle the product and the topology with the user before writing code for a new game. They are the most important decisions in a multiplayer project and are very hard to change later. Follow "Choose the topology first" in the `photon-get-started` skill: ask about the game, list the options with their trade-offs, check that Fusion fits, and wait for the user to confirm. The questions, the platform rules and the options by genre are under "Choosing for a game" in that skill's `references/selection-guide.md`. `references/topologies.md` describes the Fusion modes.
+
 ## Scope and versions
 
 - Covers Fusion 2.0 and 2.1 in Unity. The packaged references were written for the SDK version in `references/sdk-version.md`.
@@ -26,7 +30,7 @@ The correct pattern for authority, input and spawning differs between Shared Mod
 
 - What the user wants to build, review or fix.
 - The Fusion version in the project. See "Check the version first".
-- The mode in use: Shared, Host or Server. Ask if it is unknown and the answer depends on it, which is the case for authority, input, physics and spawning.
+- The mode in use: Shared, Host or Server. Ask if it is unknown and the answer depends on it, which is the case for authority, input, physics and spawning. For a new game, follow "Choose the topology first".
 - Whether a Unity project with the SDK is available. Look for `Assets/Photon/Fusion/`. If a project is open and the SDK is missing, or a new project is being set up, see `references/sdk-install.md`.
 - For a bug: the error or log line, which peer shows it (host, server or client), and the code involved.
 
@@ -61,9 +65,11 @@ Say which of the three sources your answer is based on, and name or link the man
 
 1. Check for the SDK. If a Unity project is open without it, or the user wants a new Fusion project, install the SDK as described in `references/sdk-install.md`. Tell the user before downloading anything.
 2. Check the version. Tell the user if it differs from `references/sdk-version.md`.
-3. Establish the mode. Read `references/topologies.md` if the question depends on it.
+3. Establish the mode. For a new game, follow "Choose the topology first". Read `references/topologies.md` if the question depends on it.
 4. Read `references/networking-rules.md` and the manual page for the topic before writing code.
 5. Write the change for the user's mode. Where the modes differ, say that the code is for that mode.
+   - For connecting and starting a game, use the SDK's `FusionBootstrap` or its bundled Fusion Menu, never a menu of your own. See "Menu and connection UI" in `references/common-tasks.md`.
+   - Keep the App ID in the `PhotonAppSettings` asset, so a delivered build plays online as shipped. See "The App ID: works out of the box" in `references/project-layout.md`.
 6. Carry out the follow-up actions the change needs, or list them for the user: let Unity recompile and weave, add a new assembly to the weaver list, rebuild the prefab table, bake scene objects. `references/project-layout.md` has the commands and menu paths.
 7. Verify as described in `references/common-tasks.md`: compile and weave, tests, local play mode, then several peers.
 
@@ -98,4 +104,6 @@ Say which of the three sources your answer is based on, and name or link the man
 - The user wants cheat protection in Shared Mode: explain the limits of Shared Mode before writing code.
 - The project uses Fusion 3, or the question is about Fusion in a JavaScript or TypeScript project: this plugin has no skill for it. Say so, give the documentation index https://doc.photonengine.com/llms.txt, and do not answer with Fusion 2 material.
 - The question is about deterministic rollback or Photon Quantum: that is the `quantum-unity` skill.
-- The question is about Fusion in Unreal or Godot: there is no skill for them in this plugin. Link https://doc.photonengine.com/llms.txt
+- The question is about Fusion in Godot: that is the `fusion-godot-3` skill. Do not answer with Fusion 2 material.
+- The question is about Fusion in Unreal: there is no skill for it in this plugin. Link https://doc.photonengine.com/llms.txt
+- The question is about Photon Realtime Core in a JavaScript or TypeScript project: that is the `realtime-core-js-6` skill. It is not Fusion and has no state synchronization.

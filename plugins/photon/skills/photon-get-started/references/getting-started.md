@@ -60,16 +60,17 @@ All SDKs: https://www.photonengine.com/sdks and https://doc.photonengine.com/pho
 | Fusion 2 (Unity) | Direct package link, use this first: https://downloads.photonengine.com/download/latest/photon-fusion-sdk-2-1. Also on the Unity Asset Store and the SDK page https://doc.photonengine.com/fusion/current/getting-started/sdk-download | The Unity project must use Asset Serialization: Force Text |
 | Quantum 3 (Unity) | Direct package link, use this first: https://downloads.photonengine.com/download/latest/photon-quantum-sdk-3-1. Also linked from https://doc.photonengine.com/quantum/current/getting-started/initial-setup | |
 | Fusion for Unreal | https://doc.photonengine.com/fusion-unreal/current/getting-started/sdk-download | Preview |
-| Fusion for Godot | https://doc.photonengine.com/fusion-godot/current/getting-started/sdk-download | Preview |
+| Fusion for Godot | https://doc.photonengine.com/fusion-godot/current/getting-started/sdk-download | Preview, not for production use. Setup is in the `fusion-godot-3` skill |
 | Fusion Core | https://doc.photonengine.com/fusion-core/current/getting-started/sdk-download | On request. Contact Photon |
 | Realtime 5 (.NET, Unity) | https://doc.photonengine.com/realtime/current/getting-started/sdk-download (sign-in required) | No NuGet package |
-| Realtime for Node.js | `npm install photon-realtime` | |
-| Realtime Core | https://doc.photonengine.com/realtime-core/current/getting-started/sdk-download | Preview |
+| Realtime Core (JavaScript, TypeScript: browsers and Node.js) | `npm install @photonengine/realtime-core`. Package page: https://www.npmjs.com/package/@photonengine/realtime-core | Setup is in the `realtime-core-js-6` skill. Node.js also needs `npm install ws` |
+| Realtime Core (C++, C) | https://doc.photonengine.com/realtime-core/current/getting-started/sdk-download | |
+| Realtime for JavaScript, older SDK | `npm install photon-realtime` | A different API from Realtime Core. For existing projects |
 | PUN 2, Chat, Voice | Unity Asset Store | PUN 2 is for existing projects only |
 
 For Fusion 2 and Quantum 3 in Unity, use the direct package links. They deliver the latest `.unitypackage` without sign-in.
 
-- With command access: tell the user, then download the package and import it into the Unity project. Follow `references/sdk-install.md` of the `fusion-unity-2` or `quantum-unity` skill, which has the download command, the checks and the import steps. The request must carry the user agent `EG-Skill-Agent`, otherwise the server answers with HTTP 403.
+- With command access: tell the user, then download the package and import it into the Unity project, or for Godot copy the addon into the Godot project. Follow `references/sdk-install.md` of the `fusion-unity-2`, `quantum-unity` or `fusion-godot-3` skill, which has the download command, the checks and the import steps. Realtime Core for JavaScript is installed with npm, as described in `references/sdk-install.md` of the `realtime-core-js-6` skill. The request must carry the user agent `EG-Skill-Agent`, otherwise the server answers with HTTP 403.
 - In a plain chat: give the user the direct link and the menu path `Assets > Import Package > Custom Package`.
 - Do not send the user to the Asset Store or the SDK page first. Name them only as alternatives.
 
@@ -84,7 +85,8 @@ Voice and Video packages come in variants that match the Fusion version. A varia
 | Fusion 2 (Unity) | Fusion Hub, Welcome tab. Or the asset `Assets/Photon/Fusion/Resources/PhotonAppSettings.asset`, field `AppIdFusion` |
 | Quantum 3 (Unity) | Quantum Hub. Or the `PhotonServerSettings` asset, field "App Id Quantum" |
 | Realtime (.NET, Unity) | `AppSettings.AppIdRealtime`, passed to `RealtimeClient.ConnectUsingSettings()`. `AppIdChat` and `AppIdVoice` serve those APIs |
-| Realtime (Node.js) | Second argument of the `LoadBalancingClient` constructor. Read it from an environment variable, not from source code |
+| Realtime Core (JavaScript, TypeScript) | Option `appId` of `createRealtimeClient()`, kept in a config module of the project. See the `realtime-core-js-6` skill |
+| Realtime for JavaScript, older SDK (`photon-realtime`) | Second argument of the `LoadBalancingClient` constructor |
 
 Two clients meet only when they use the same App ID and the same app version.
 
@@ -107,6 +109,7 @@ Starting points:
 | Fusion for Unreal quick start | https://doc.photonengine.com/fusion-unreal/current/getting-started/quick-start-guide |
 | Fusion for Godot quick start | https://doc.photonengine.com/fusion-godot/current/getting-started/quick-start-guide |
 | Realtime quick start | https://doc.photonengine.com/realtime/current/getting-started/quick-start |
+| Realtime Core quick start, with JavaScript samples | https://doc.photonengine.com/realtime-core/current/getting-started/quick-start-guide |
 | All samples (more than 80) | https://doc.photonengine.com/photon/current/samples-and-tutorials |
 
 ## Pricing basics (pricing page dated 2026-11-06)

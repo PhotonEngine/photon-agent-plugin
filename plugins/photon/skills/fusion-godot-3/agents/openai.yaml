@@ -1,0 +1,10 @@
+interface:
+  display_name: "Fusion 3 Godot"
+  short_description: "Write, review and debug Photon Fusion 3 code in Godot"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#478CBF"
+  default_prompt: "Help me spawn a player scene in my Fusion 3 Godot game."
+
+policy:
+  allow_implicit_invocation: true

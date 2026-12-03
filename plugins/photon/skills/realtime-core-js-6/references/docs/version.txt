@@ -1,0 +1,8 @@
+doc.photonengine.com-realtime-core-v6-en-us-2026-12-02
+generated: 2026-12-02
+source: https://doc.photonengine.com/realtime-core/v6/
+index: https://doc.photonengine.com/llms-realtime-core.md
+product: realtime-core
+version: v6
+language: en-us
+pages: 30 of 45, the pages that apply to JavaScript and TypeScript

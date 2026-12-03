@@ -108,6 +108,7 @@ This map lists the pages needed most often. `docs/index.md` lists all 280 with a
 | Topic | Path |
 |---|---|
 | Matchmaking API | [`manual/connection-and-matchmaking/matchmaking.md`](docs/manual/connection-and-matchmaking/matchmaking.md) |
+| A sample using the SDK's Photon Menu to connect and start a match | [`game-samples/simple-fps/starting-the-game.md`](docs/game-samples/simple-fps/starting-the-game.md) |
 | Regions | [`manual/connection-and-matchmaking/regions.md`](docs/manual/connection-and-matchmaking/regions.md) |
 | Connection process in Host and Server Mode | [`manual/connection-and-matchmaking/connection-process.md`](docs/manual/connection-and-matchmaking/connection-process.md) |
 | Lost connection and quick reconnect | [`manual/connection-and-matchmaking/lost-connection-handling.md`](docs/manual/connection-and-matchmaking/lost-connection-handling.md) |

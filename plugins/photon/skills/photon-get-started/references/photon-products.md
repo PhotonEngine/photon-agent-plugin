@@ -72,13 +72,13 @@ Fusion offers these features across its topologies:
 |---|---|---|
 | Fusion for Unity | Shared, Client Host, Dedicated Server | Full |
 | Fusion for Unreal | Shared | Early access |
-| Fusion for Godot | Shared | Early access. Contact Photon |
+| Fusion for Godot | Shared-Authority, Client-Server | Preview. Not for production use |
 | Quantum | Deterministic predict/rollback | Unity |
 
 ## The other products
 
 - **PUN 2 (Photon Unity Networking):** legacy state-sync product in maintenance mode. It receives fixes but no new features. Existing projects keep running. New projects should look at Fusion or Quantum.
-- **Realtime:** low-level cross-platform networking API and SDK with rooms and lobbies, matchmaking, region selection, message relay and cloud webhooks. Fusion, Quantum, PUN 2, Voice and Chat build on it.
+- **Realtime:** low-level cross-platform networking API and SDK with rooms and lobbies, matchmaking, region selection, message relay and cloud webhooks. Fusion, Quantum, PUN 2, Voice and Chat build on it. Realtime Core 6 is its C++ generation, with a JavaScript and TypeScript package for browsers and Node.js. Code for that package belongs to the `realtime-core-js-6` skill.
 - **Voice:** low-latency voice SDK and service using the Opus codec. It integrates on the server side with the voice moderation providers GGWP, Voice Patrol and ToxMod by Modulate.
 - **Chat:** publish and subscribe chat with unlimited channels, messages across apps and rooms, text and private messages, typed message payloads, reliable delivery, encryption and per-channel message buffers. It works alone or with the other SDKs.
 

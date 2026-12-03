@@ -86,10 +86,18 @@ Check the console or log for codegen errors before assuming that the generated t
 **Start UI**
 - The SDK's connection menu for local and online play. Use it instead of hand-written connection code. See `sample-patterns.md`, section 10.
 - Headless:
-  1. Add the `com.unity.ugui` package. It sets the `QUANTUM_ENABLE_UGUI` define, which the Start UI code needs.
+  1. Add the `com.unity.ugui` package. It sets the `QUANTUM_ENABLE_UGUI` define, which the Start UI code needs. Then import the TextMeshPro Essential Resources, which the prefab's font needs (see "TextMeshPro resources" below).
   2. Set up the scene's `QuantumRunnerLocalDebug`.
   3. Open the game scene from an editor script and call `QuantumEditorMenuCreateScene.AddStartUI()`, the menu `Tools > Quantum > Setup > Add Start UI To Current Scene`. It copies `RuntimeConfig`, players and `SessionConfig` from the `QuantumRunnerLocalDebug`.
   4. Save the scene. The call does not save it.
+
+**Sample menu**
+- The SDK also bundles a full main menu, the Quantum Menu, as `Assets/Photon/Quantum/PackageResources/Quantum-Menu.unitypackage`. Use it for a game with a main menu instead of writing one.
+- Headless: `AssetDatabase.ImportPackage("Assets/Photon/Quantum/PackageResources/Quantum-Menu.unitypackage", false)`. Then list the game scenes in `QuantumMenuConfig.AvailableScenes`. See `sample-patterns.md`, section 10.
+
+**TextMeshPro resources**
+- Both SDK menus use TextMeshPro's `LiberationSans SDF` font. A new project lacks it until the TMP Essential Resources are imported, and the menu text stays blank. Import them; don't replace the menu.
+- Headless: `AssetDatabase.ImportPackage(UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.unity.ugui").resolvedPath + "/Package Resources/TMP Essential Resources.unitypackage", false)`. With the user: `Window > TextMeshPro > Import TMP Essential Resources`. See `sample-patterns.md`, section 10.
 
 ## Simulation tests
 
