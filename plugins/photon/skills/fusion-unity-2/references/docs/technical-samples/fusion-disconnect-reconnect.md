@@ -149,7 +149,7 @@ private void HostMigrationResume(NetworkRunner runnerMigration)
 
 Note, since `CollectableBehaviour.Spawned` randomizes the position of these objects, `CollectableBehaviour.ForcePositionSync` during `GameController.HostMigrationResume` to set the previous `NetworkTransform` data back to the other.
 
-For more information on Host Migration, the [Host Migration Technical Sample](fusion-host-migration) can be referred to.
+For more information on Host Migration, the [Host Migration Technical Sample](fusion-host-migration.md) can be referred to.
 
 ### CloudConnectionLost Callback
 

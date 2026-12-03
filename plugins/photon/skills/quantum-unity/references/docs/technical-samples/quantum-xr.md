@@ -58,7 +58,7 @@ Then views in Unity display those entities.
 
 Finally, the rig view position is used to move back the hardware rig: it is needed as we want the camera to move accordingly to the rig position changes decided in the Quantum systems, and the camera position is moved in the scene by changing the rig (playarea) position in XR.
 
-[![Quantum XR Overall flow](https://doc.photonengine.com/docs/img/quantum/v3/technical-samples/quantum-xr/quantum-xr-overallflow.jpg)](~/quantum/v3/technical-samples/quantum-xr/quantum-xr-overallflow.jpg)
+[![Quantum XR Overall flow](https://doc.photonengine.com/docs/img/quantum/v3/technical-samples/quantum-xr/quantum-xr-overallflow.jpg)](https://doc.photonengine.com/docs/img/quantum/v3/technical-samples/quantum-xr/quantum-xr-overallflow.jpg)
 
 *Quantum XR Overall flow*
 

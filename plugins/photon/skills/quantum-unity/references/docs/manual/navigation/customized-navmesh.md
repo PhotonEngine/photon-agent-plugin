@@ -46,7 +46,7 @@ var navmeshBytes = stream.ToArray();
 // upload navmeshBytes
 ```
 
-Navmeshes with the `NavMesh Serialize Type` `BakeDataOnly` only store the bake data and bake the navmesh when it is loaded, which reduces the data to share, see [Importing A Unity Navmesh](workflow-navmesh).
+Navmeshes with the `NavMesh Serialize Type` `BakeDataOnly` only store the bake data and bake the navmesh when it is loaded, which reduces the data to share, see [Importing A Unity Navmesh](workflow-navmesh.md).
 
 ### Replace The Navmesh Data
 

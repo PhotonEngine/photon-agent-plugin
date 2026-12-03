@@ -199,7 +199,7 @@ This gives the developer the control of which set of Decorator nodes, from a Com
 
 ### Reactive Decorators
 
-It is possible for Decorator nodes to "watch" changes into specific [Blackboard](blackboard) entries and react to it.
+It is possible for Decorator nodes to "watch" changes into specific [Blackboard](blackboard.md) entries and react to it.
 
 The advantage is, again, not performing Decorator checks every tick and instead only do it if a new value is set into a Blackboard entry.
 

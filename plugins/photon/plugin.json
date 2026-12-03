@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "photon",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Skills for building multiplayer games with Photon Engine: choose a Photon product and network topology, then write, review and debug Photon Quantum and Photon Fusion code in Unity, Photon Fusion code in Godot and Photon Realtime Core code in JavaScript and TypeScript.",
   "author": {
     "name": "Photon Engine",
@@ -38,10 +38,8 @@
         "termsOfServiceURL": "https://www.photonengine.com/terms",
         "defaultPrompt": [
           "Which Photon product and topology fit my multiplayer game?",
-          "Help me add a new system to my Photon Quantum game.",
-          "Explain Fusion Shared, Host and Server mode for my Unity game.",
-          "Set up Photon Fusion in my Godot project and spawn a player.",
-          "Connect and join a room with Photon Realtime Core in TypeScript."
+          "Build a multiplayer game with me using Unity and Photon Fusion.",
+          "Create me a javascript browser game with Realtime, make no mistakes."
         ],
         "brandColor": "#004480",
         "brandColorDark": "#72CBFF",
@@ -49,7 +47,7 @@
         "logo": "./assets/logo.png"
       },
       "publication": {
-        "release_notes": "New skill: Realtime Core 6 for JavaScript and TypeScript (the npm package @photonengine/realtime-core), for browsers and Node.js, with the manual included. The other skills now hand Realtime Core questions in JavaScript and TypeScript to it."
+        "release_notes": "First release of the Photon plugin, which helps you build multiplayer games with Photon Engine. It helps you choose the Photon product and network topology that fit your game, create an App ID and run a first match. It writes, reviews and debugs code for Photon Quantum in Unity, Photon Fusion in Unity, Photon Fusion in Godot and Photon Realtime Core in JavaScript and TypeScript, for browsers and Node.js. The Quantum, Fusion and Realtime Core skills include the SDK manual."
       }
     }
   }

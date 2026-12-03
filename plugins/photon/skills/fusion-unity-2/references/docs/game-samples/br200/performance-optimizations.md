@@ -86,4 +86,4 @@ There are two types of pools:
 
 - **`NetworkObjectPool`** is used to pool the `NetworkObjects`. The `NetworkObjectPool` implements the `INetworkObjectProvider` interface and is passed into the `NetworkRunner.StartGame` function in the `Networking` script. For more information, check out the [Network Object Provider](../../manual/advanced/network-object-provider.md) section in the Fusion Manual.
 
-- **`ObjectCache`** is a generic `GameObject` pool that's used for non-networked objects such as impact effects. It comes with a feature to return objects after a specified delay. `ObjectCache` is accessible in other parts of the code through the [SceneContext](game-core#scene_scenecontext).
+- **`ObjectCache`** is a generic `GameObject` pool that's used for non-networked objects such as impact effects. It comes with a feature to return objects after a specified delay. `ObjectCache` is accessible in other parts of the code through the [SceneContext](game-core.md#scene_scenecontext).

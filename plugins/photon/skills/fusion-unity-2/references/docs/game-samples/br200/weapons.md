@@ -12,7 +12,7 @@ timestamp: 2026-06-11
 
 ## Overview
 
-The `Weapons` component is responsible for handling player weapons. It maintains a list of current weapons and handles weapon switches. Additionally, it provides an interface for common weapon actions such as `Fire` and `Reload`. Weapon objects can be picked up or dropped to the ground, see more in [Weapon Drops](interactions#weapon-drops) section.
+The `Weapons` component is responsible for handling player weapons. It maintains a list of current weapons and handles weapon switches. Additionally, it provides an interface for common weapon actions such as `Fire` and `Reload`. Weapon objects can be picked up or dropped to the ground, see more in [Weapon Drops](interactions.md#weapon-drops) section.
 
 There are two base classes for weapons: `Weapon` and `WeaponFirearm`. `Weapon` holds the bare weapon minimum and `WeaponFirearm` encapsulates the basic firearm functionality like fire logic, magazine handling, dispersion, and recoil.
 

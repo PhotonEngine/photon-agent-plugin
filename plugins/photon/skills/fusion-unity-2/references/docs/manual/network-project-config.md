@@ -84,7 +84,7 @@ Enabling `Lag Compensation` allows hitbox detection to be more accurate to what 
 
 From Fusion 2.1.x. Enabling `Physics Forecast` enables extrapolation of `NetworkTransforms` with `Rigidbodies`. This puts these objects into local time and enables smooth interaction on all clients.
 
-[You can read more about Physics here.](physics)
+[You can read more about Physics here.](physics/physics-overview.md)
 
 ## Miscellaneous
 

@@ -143,7 +143,7 @@ Again, in theory you could try to pause a game by doing this, but it is **NOT** 
 
 ## Pausing FrameTimers
 
-[`FrameTimers`](frame-timer) are a useful tool for creating timers that don't require constant management and updating, but a trade off of them is that they cannot be paused since they only store their target frame. When pausing using either of the two previously mentioned methods, the simulation will continue, so when unpausing, the `FrameTimers` will have progressed and may have even finished. There are various ways this could be resolved. The following is one such solution. First, within the DSL file, defining a new type of struct.
+[`FrameTimers`](frame-timer.md) are a useful tool for creating timers that don't require constant management and updating, but a trade off of them is that they cannot be paused since they only store their target frame. When pausing using either of the two previously mentioned methods, the simulation will continue, so when unpausing, the `FrameTimers` will have progressed and may have even finished. There are various ways this could be resolved. The following is one such solution. First, within the DSL file, defining a new type of struct.
 
 ```
 struct PausibleFrameTimer

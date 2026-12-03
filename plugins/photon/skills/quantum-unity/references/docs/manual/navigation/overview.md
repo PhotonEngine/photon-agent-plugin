@@ -16,12 +16,12 @@ timestamp: 2026-11-06
 
 The Quantum navigation system provides a deterministic **Navigation Mesh** and a set of **Navigation Agent** components to navigate and steer entities through the game worlds.
 
-* [Importing A Unity Navmesh](workflow-navmesh)
-* [Creating Navmesh Agents](workflow-agents)
-* [Agent Avoidance](avoidance)
-* [Using Navmesh Regions](regions)
-* [Using Navmesh Off Mesh Links](links)
-* [Custom Navmesh Generation](customized-navmesh)
+* [Importing A Unity Navmesh](workflow-navmesh.md)
+* [Creating Navmesh Agents](workflow-agents.md)
+* [Agent Avoidance](avoidance.md)
+* [Using Navmesh Regions](regions.md)
+* [Using Navmesh Off Mesh Links](links.md)
+* [Custom Navmesh Generation](customized-navmesh.md)
 
 ## Features
 

@@ -110,7 +110,7 @@ The simpler way to setup these values is to click on the field and assign the va
 - Using Config nodes;
 - Using AIFunction nodes.
 
-As the Blackboard nodes is already explained on the [Blackboard documentation](blackboard), let's dive into the Constant/Config/AIFunction nodes.
+As the Blackboard nodes is already explained on the [Blackboard documentation](blackboard.md), let's dive into the Constant/Config/AIFunction nodes.
 
 ### The Constants Panel
 

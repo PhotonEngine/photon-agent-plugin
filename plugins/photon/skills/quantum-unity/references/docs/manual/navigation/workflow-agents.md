@@ -34,7 +34,7 @@ They can be combined for different use cases.
 
 ## Creating an Agent with Entity Prototypes
 
-The tutorial expects a Unity scene with a Quantum setup including a baked Quantum navmesh (see [Importing A Unity Navmesh](workflow-navmesh)).
+The tutorial expects a Unity scene with a Quantum setup including a baked Quantum navmesh (see [Importing A Unity Navmesh](workflow-navmesh.md)).
 
 * Create a Quantum prototype in the scene: `GameObject > Quantum > Empty Entity`
 * Select the `QuantumEntityPrototype` and set `Transform` to `2D`

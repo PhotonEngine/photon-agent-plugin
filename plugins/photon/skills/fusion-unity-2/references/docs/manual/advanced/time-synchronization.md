@@ -84,7 +84,7 @@ A server tick captures a single moment in time, but since clients predict some o
 
 But instead of treating these inconsistencies like any other mispredictions, the server can make them canon instead. It can do this by holding onto some number of past collider states and running collision detection against those, in a way that matches what clients see.
 
-The amount of lag that the server needs to compensate (in other words, how far back it needs to test against) is the sum of the client's prediction and its interpolation delay. More details about lag compensation are covered in its [dedicated page](lag-compensation).
+The amount of lag that the server needs to compensate (in other words, how far back it needs to test against) is the sum of the client's prediction and its interpolation delay. More details about lag compensation are covered in its [dedicated page](lag-compensation.md).
 
 ## Settings on `NetworkProjectConfig`
 
